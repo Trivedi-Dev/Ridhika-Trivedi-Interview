@@ -1,0 +1,43 @@
+✅ 🎯 Exact Answer
+
+👉 “Spring Security is a framework that provides authentication and authorization for Java applications.
+It helps secure REST APIs by controlling who can access which resources.”
+
+🔹 If they ask “how do you integrate it?” (Main Answer)
+
+👉 “We integrate Spring Security by adding the dependency, configuring a security class,
+and defining authentication and authorization rules.
+We can secure endpoints using configurations and annotations.”
+
+🔹 Step-by-Step (Simple Explanation)
+✅ 1. Add Dependency
+>spring-boot-starter-security<
+
+✅ 2. Configure Security
+@Configuration
+@EnableWebSecurity
+class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .csrf().disable()
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/public/**").permitAll()
+                .anyRequest().authenticated()
+            )
+            .httpBasic();
+
+        return http.build();
+    }
+}
+✅ 3. Provide User Details
+@Bean
+public UserDetailsService userDetailsService() {
+    return new InMemoryUserDetailsManager(
+        User.withUsername("user")
+            .password("{noop}1234")
+            .roles("USER")
+            .build()
+    );
+}

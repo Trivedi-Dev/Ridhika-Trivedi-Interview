@@ -1,0 +1,25 @@
+🔥What is Route in Angular ?
+
+👉 “Route in Angular is used to navigate between different components (pages) in a single-page application.”
+
+“In Angular, Route is a TypeScript interface that defines the structure of a route object, like URLs path, component,
+
+🔥What is pipe ?
+“It takes input data, transforms it, and returns formatted output.”
+“Pipe in Angular is used to transform data in the template before displaying it.”
+ it in templates using pipe operator (|).”
+
+🔥 Example
+<p>{{ name | uppercase }}</p>
+
+👉 If name = "manu"
+Output → MANU
+
+🔥 12. How did you implement role-based UI?
+“Role-based views means the UI changes based on the logged-in user’s role. For example, I used conditions
+ like *ngIf to show admin actions only to admin users while restricting normal users to view-only access.”
+
+ 🔥 4. How does data flow from backend to UI?
+
+ 👉
+ “UI calls service → service uses HttpClient → backend API → response comes back → component updates

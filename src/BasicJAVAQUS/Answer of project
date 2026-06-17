@@ -1,0 +1,234 @@
+What is Freight Audit Payment System?
+Answer-> it  is payment system and also know as global system.
+
+✔ What is the flow of API /or project  in your system?
+Answer->
+Client (Postman / UI / Mobile App)
+        ↓
+@Rest Controller
+        ↓
+Service Layer (Business Logic)
+        ↓
+Repository (JPA / Hibernate)
+        ↓
+Database (MySQL / Oracle / PostgreSQL)
+In a Spring Boot MVC-based REST application,  the client sends an HTTP request which is received by the @RestController.
+The controller delegates the business logic to the service layer.
+The service layer communicates with the repository layer, which uses JPA/Hibernate to interact with the database.
+The processed data flows back in reverse order, and the controller returns the response to the client in JSON format.
+
+✔ if interviewer asked which API's create
+✅ I developed REST APIs for Invoice and Supplier modules based on business requirements.
+ 👉 For create invoices --->> I implemented CRUD operations using HTTP methods like POST, GET, PUT, and DELETE.
+👉 For  Supplier module --->> I also added business logic such as Validating supplier name,
+duplicate checks, and Checking mandatory fields before saving
+
+Supplier Mandatory Fields like ----->Supplier Name , Email ID , Phone Number , Address
+                                     GST Number (in India context)
+  I use validation techniques like checking for null or empty values,
+            and also use annotations like @NotNull, @NotBlank, and @Email in DTO classes.
+
+
+✔ How many services were there? How were they communicating?
+Answer->we have multiple sevices and we are communicating
+via restTemplate for synhrouns and kafka for asynchrouns
+
+
+✔ How do you ensure payment security?
+
+✅ 🎯 How do you secure REST APIs with JWT in a Spring Boot? Can you please tell me the exact answer?
+
+👉 Answer->We ensure payment security by enforcing HTTPS
+ “We secured the application using HTTPS and Spring Security. Authentication was handled using JWT,
+ where the client sends the token in the Authorization header.
+ We configured a security filter to validate the token for every request and set authentication in the SecurityContext.
+ For authorization, we used role-based access control so that only users with proper roles can access specific APIs.”
+
+ We implemented role-based access control where different users have different permissions. For example:
+ ADMIN → Can create, update, delete invoices and suppliers
+ USER → Can view data and create invoice/Supplier requests but cannot delete
+
+✔ What happens if payment API fails mid-way ?
+Answer->
+
+         ✅ Network issue
+         ✅ Timeout
+         ✅ Payment gateway failure
+******** We rely on
+  ✅  Used Idempotency Key to avoid duplicate requests
+  ✅ Used Payment Gateway Webhook to update final  payment status
+
+“When a client sends a payment API request, due to network retries or client timeouts, the same request may be sent 2–3 times.
+We use an idempotency key to prevent duplicate transactions ,
+ensures that multiple identical API calls result in a single operation. ”
+
+“payment gateway webhooks, where the gateway sends a secure HTTP POST callback with the final payment status.
+ We verify the webhook using a signature, update the payment status in the database,
+ return a 200 OK response to acknowledge successful processing.”
+
+👉 So, a webhook means:
+
+“An HTTP-based mechanism where one system hooks into an event and automatically notifies another system when that event happens.”
+
+******** HTTP POST -> Client → Gateway → Payment Done
+                                     ↓
+                              Gateway → Webhook (POST)
+                                     ↓
+                              Backend verifies signature
+                                     ↓
+                              Update DB
+                                     ↓
+                                Return 200 OK
+1️⃣ Client sends request
+POST /api/payments
+Idempotency-Key: pay-abc-123
+
+2️⃣ Controller
+@RestController
+@RequestMapping("/api/payments")
+public class PaymentController {
+
+    @PostMapping
+    public ResponseEntity<PaymentResponse> pay(
+            @RequestHeader("Idempotency-Key") String idempotencyKey,
+            @RequestBody PaymentRequest request) {
+
+
+
+✔ What if duplicate payment request comes?
+Answer->We handle duplicate payment requests using idempotency keys.
+Each payment attempt has a unique key, and if the same request is retried,
+the system returns the previous response instead of charging again.
+We also enforce unique constraints at the database level and rely on payment gateway idempotency support .
+
+
+✔ How do you manage indexing & optimization?
+
+“We add indexes on columns that are used frequently in search, filters, and joins so data is fetched faster.
+ We also optimize queries by selecting only required data, using pagination, and monitoring slow queries.”
+
+ 🔹 Simple Real Project Explanation (Freight / Payment System)
+ 1️⃣ Indexing (Faster Search)
+
+ If we often search by:
+
+ for example -> shipmentId , orderId , vendorId , status
+
+👉 we create indexes on these columns
+ So database finds data quickly, not by scanning full table.
+
+ exam ->> index on shipmentId
+          index on status
+++++++++++++++++++++
+ 2️⃣ Query Optimization (Less Data)
+
+ Avoid SELECT *
+ Fetch only needed fields
+ Use LIMIT for large reports
+
+ 3️⃣ Monitor & Improve
+
+ Check slow queries
+ Add or improve index if query is slow
+ Remove unused indexes
+
+
+Answer->We manage indexing and optimization by first analyzing slow queries,
+ creating proper indexes on frequently used search and join columns, avoiding unnecessary indexes,
+ optimizing queries using EXPLAIN plans, and continuously monitoring performance.
+  Indexing decisions are always driven by query patterns, not assumptions .
+
+✔ Explain request → service → DB flow
+Answer->
+✔ What if DB is slow?
+Answer-> find root clause
+         check query
+         use indexing for column
+        use joins
+use caching
+use Async
+we can use pagination
+
+✔ Where did you use MySQL & Oracle?
+Answer-> In my projects,
+I used MySQL mainly for transactional microservices and CRUD-based applications,
+and Oracle for enterprise systems where complex queries, large data volumes, and strong consistency were required
+
+✔ How do you validate JWT?
+Answer->in jwt we have 3 things header, payload and sign .
+in payload we have all the information like username and phone number .
+ we extract username from payload and compare with our db store username . if both matches then only we allow access to api.
+
+✔ How do you handle versioning?
+Answer->We handle versioning mainly at the API level using URL versioning like /api/v1 and /api/v2.
+When breaking changes are required, we introduce a new version while keeping the old one backward compatible.
+Internally, we also version DTOs and manage DB changes
+
+“API-level versioning uses the URL, query-based versioning uses request parameters,
+and header-based versioning uses HTTP headers to control API versions.”
+
+Qurey base .
+Request header .
+API level .
+
+
+. URI Versioning (Most common in REST)
+Example:
+/api/v1/products
+/api/v2/products
+
+🔹 If they say “Client gives JWT, then what?”
+
+👉The token is sent with the API request in the HTTP Authorization header.
+👉The client sends the token in the Authorization header of the REST API request,
+ 👉and our Spring Security configuration reads that header to secure the API endpoints.
+
+ 👉In Spring Security, we configure a security filter that intercepts every incoming request.
+ 👉This filter reads the Authorization header from the HTTP request and validates the token before allowing access to the API.
+
+ ✅ If interviewer asks: “What is JWT filter?”
+
+ JWT filter is a custom Spring Security filter that intercepts every incoming request.
+ Its job is to extract the JWT token from the Authorization header,
+ validate it, and set the authenticated user in the SecurityContext before the request reaches the controller.
+
+🔹 If they ask “explain flow” (VERY IMPORTANT)
+
+ ✅  How do you  protected these api ?
+ * Role - Based Authorization
+ * Endpoint Access Rules
+ * Spring Security
+
+ Simple Flow
+
+ Client calls the REST API.
+
+ Token is sent in the Authorization header.
+
+ A security filter intercepts the request.
+
+ The filter reads the header and extracts the token.
+
+ If the token is valid → request proceeds to the controller.
+
+ If the token is invalid → request is rejected.
+
+
+
+
+🔹 If they ask “Why do we need JWT filter?”
+
+Because Spring Security needs a place to validate the JWT on every request.
+The filter ensures only authenticated and authorized requests can access protected APIs.
+
+
+Not read // The client sent the JWT in the HTTP Authorization header using the Bearer token format.
+//And the Backend validate   the token   ensures  that only authenticated and authorized requests can access protected APIs.
+
+//👉 Bearer token format means the JWT is sent in the HTTP header
+// 👉 Bearer = “whoever has this token can access”
+
+
+
+
+

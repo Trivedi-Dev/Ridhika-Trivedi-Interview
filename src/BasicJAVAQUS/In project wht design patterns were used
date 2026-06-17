@@ -1,0 +1,76 @@
+**** Factory pattern -> was used to create different payment service implementations
+ based on payment type without changing existing code.
+
+****** Builder pattern  ->was used to build complex payment request objects step by step.
+
+*******Singleton pattern ->was used for shared components like
+ configuration and JWT utility classes to ensure a single instance.
+
+*******************************************************************************************************************
+ +++++++++ Factory pattern ->decides which payment service object to create at runtime based on payment type,
+  so the calling code doesn’t worry about implementation.
+   This avoided if-else logic and allowed us to add new payment types easily.
+   the Factory class returned the correct payment service.
+
+
+   If payment type =
+   "CARD" → create CardPaymentService object
+    "UPI" → create UpiPaymentService object
+   "NETBANKING" → create NetBankingPaymentService object
+
+   So at runtime, based on the payment type,
+  Factory Pattern creates objects at runtime based on input type and hides object creation logic from client code.
+*********************************************************************************************************************
+ +++++++ Builder pattern -> builds a payment request object step by step,
+ especially when many fields are optional or complex.
+ This made the code clean and reduced errors.
+
+ ####### Example ##### Suppose you have a PaymentRequest class:
+
+ It may have fields like:
+
+ amount , currency , userId , paymentType , couponCode (optional) , billingAddress (optional)
+
+If you use normal constructor, it becomes messy ❌
+ Too many parameters, and many are optional.
+
+Builder Pattern – Step by Step
+
+ we build it like this:
+PaymentRequest request = PaymentRequest.builder()
+        .amount(5000)
+        .currency("INR")
+
+        .userId("U123")
+        .paymentType("CARD")
+        .description("Movie Ticket")
+        .build();
+
+  Here:
+        Optional fields can be skipped
+        Finally .build() creates the object
+
+
+*********************************************************************************************************************
+ ++++++ Singleton pattern -> ensures only one instance of common utilities like
+  We used Singleton so that only one instance is created and reused throughout the application.
+ Components like JWT utility and configuration classes were used across the application.
+  This improved performance and consistency.
+
+ Why Singleton for JWT or Config class?
+
+ Suppose you have:
+
+ JwtUtil → generates & validates tokens
+ AppConfig → reads application configuration
+
+ 🔹 In Spring Boot (Real Project Way)
+ In Spring Boot, all @Service, @Component, and @Configuration beans are Singleton by default.
+
+
+
+
+
+
+
+

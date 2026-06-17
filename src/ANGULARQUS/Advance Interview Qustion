@@ -1,0 +1,36 @@
+🔥 3. Scenario-Based (Very Important)
+✅ Invoice Example (Use THIS)
+
+👉 Q: How did you display invoice data?
+
+👉“I created a service method using HttpClient to call the backend API.
+In the component, I subscribed to the response and stored the data in a variable.
+Then I used *ngFor in HTML to display the list of invoices.”
+
+(in the invoice module, I used HttpClient in a service to call a backend API to fetch invoice data.)
+(I used HttpClient to fetch invoice data from backend and displayed it in the UI using a component.”)
+
+👉 Q: How did you handle errors in API?
+
+👉
+“I handled errors in the subscribe block using error callback and displayed a message in UI.”
+
+(If you know interceptor, mention it, otherwise don’t)
+
+
+
+🔥 5. Integration + Full Stack Questions
+
+👉 Q: How Angular connects with Spring Boot?
+👉
+“Angular calls REST APIs exposed by Spring Boot using HttpClient.
+Data is exchanged in JSON format.”
+
+👉 Q: What happens when user clicks button?
+
+👉
+Button click → method in component → service call → backend API → response → UI update
+
+
+
+

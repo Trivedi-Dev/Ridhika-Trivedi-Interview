@@ -1,0 +1,51 @@
+The complex APIs  I worked on was invoice Approval and Payment processing .
+
+"The complexity was that the API integrated with multiple modules such as invoice, audit, supplier, and payment services.
+We had to perform several validations before processing the request."
+
+Interview Answer
+
+"I implemented it using a layered architecture. The request first comes to the Controller layer,
+which validates the request DTO using @Valid.
+Then the Service layer handles all business validations and coordinates with different modules
+such as Supplier, Invoice, Payment, and Audit. The Repository layer is used to interact with the database."
+
+
+1. If they ask: "What did you use with @Valid?"
+
+You can answer:
+
+"I used Bean Validation annotations in the Request DTO such as @NotNull, @NotBlank, and @Positive.
+ The controller method used @Valid to trigger these validations automatically."
+
+ @PostMapping("/payment")
+ public ResponseEntity<?> processPayment(
+         @Valid @RequestBody PaymentRequest request)
+
+
+ 2. If they ask: "How did the Service layer handle business validations?"
+
+ You can answer:
+ "The Service layer was responsible for validations that required database lookups or interactions with other modules.
+ For example, checking whether the supplier exists, whether the invoice is approved,
+ whether the invoice is already paid, and whether the payment amount exceeds business limits."
+
+
+*********"How many DB tables were involved?"
+
+There was 4/5 table was involve.
+
+1-Invoice Table – Stores all invoice details such as invoice number, amount, invoice date, supplier ID,
+2-Supplier Table – Stores supplier/vendor information such as supplier name,  contact details.
+3-Audit Table – Stores audit and validation results .
+4-Payment Table – Stores payment transaction details such as payment amount, payment date, payment mode, and payment status.
+5-Status History Table – Maintains the complete history of invoice status changes, such as Created, Approved, Rejected,Paid.
+
+
+************Did you use joins at all?"
+
+"Yes, we used joins only when required for specific use cases,
+such as fetching invoice and supplier details together in a single screen or report.
+ However, we avoided unnecessary joins across all related tables in transactional APIs."
+
+

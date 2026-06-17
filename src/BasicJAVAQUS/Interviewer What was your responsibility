@@ -1,0 +1,77 @@
+✅ Interviewer: “What was your responsibility?”
+
+✔ 1. Requirement Handling
+
+I interacted with clients for requirement gathering and clarification.
+I take all the Requirements from the client
+Worked on API development in Spring Boot .
+
+✔ 2. Backend Development
+
+I developed REST APIs using Spring Boot and Microservices architecture.
+
+✔ 3. Auth & Security
+
+I implemented authentication and authorization for secure access using JWT/OAuth.
+
+✔ 4. DB Work
+
+I write SQL queries for  Oracle & MySQL.
+
+✔ 5. Testing & Coordination
+
+I created Postman collections for API testing and collaborated with QA for defect resolution.
+
+✔ 6. Deployment Support (If asked)
+
+I provided support during deployment and production issues.
+
+Suppose we have production issue ?
+
+Then we check first - network issue .
+If there is no network issue, then we check the application logs based on the exact time when the issue occurred.
+Time issue to handle we use grafana tool to check what time issue happen .
+Grafana provides filters where we can select a specific date and time range to inspect metrics.
+In grafana - there get option to date se from date with time .
+also use ServiceNow to notify and communicate to other teams that there is an ongoing production issue,
+and to raise the incident  (use to raise insident).
+
+Incident means → production problem affecting customers or business operations.
+
+Small example you can speak in interview
+
+Suppose a client tries to make a payment and API returns 500 error continuously.
+After checking network and logs, we confirm it is a backend failure.
+Then we raise a P1 incident in ServiceNow so all teams join the bridge call and fix it quickly.
+
+They may ask next:
+
+What details you put while raising incident?
+Tell this:
+
+Service name (Payment Service / Auth Service)
+
+Time of occurrence
+
+Error screenshot / logs
+
+Impact (how many users affected)
+
+Priority (P1/P2/P3)
+
+
+
+P1 → System down / payments stopped (critical)
+
+P2 → Major feature not working but system up
+
+P3 → Minor issue / workaround available
+
+
+
+
+
+
+
+
+

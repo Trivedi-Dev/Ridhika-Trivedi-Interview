@@ -1,0 +1,72 @@
+✅ Corrected Answer (Say THIS)
+
+“I didn’t directly handle deployment manually. The DevOps team had already set up the pipeline in Jenkins.
+
+From my side, I used Git to create a feature branch, worked on my code, and then raised a pull request.
+After code review, I merged it into the main branch.
+
+Once the code was merged, the Jenkins pipeline automatically picked the latest code, built it,
+ and deployed it to the respective environment.”
+
+🔥 If they strictly ask “How YOUR code gets deployed?”
+
+Say:
+
+“My code gets deployed when I merge it into the main branch in Git,
+which triggers the Jenkins pipeline that builds and deploys the application.”
+
+🎯  Spring boot from scratch  ?
+
+  Explanation:
+
+  👉 1. Create Project (Spring Initializr):
+  Use Spring Initializr
+
+  Select: Maven / Gradle
+  Add dependencies (Web, JPA, Security etc.)
+  Generate project
+
+  👉 2. Import in IDE:
+
+  Open in IntelliJ / Eclipse
+  Maven dependencies auto-download
+
+  👉 3. Project Structure (Layered):
+
+  Controller → API handling
+  Service → business logic
+  Repository → DB access
+  Model → entities
+
+  👉 4. Configure Application
+  Edit application.properties or application.yml
+
+  DB config
+  Port config
+
+  👉 5. Create APIs
+  Use annotations:
+
+  @RestController
+  @RequestMapping
+
+  Define endpoints:
+
+  @GetMapping → fetch data
+  @PostMapping → create data
+  @PutMapping → update
+  @DeleteMapping → delete
+
+  👉 6. Run Application
+  Run main class (@SpringBootApplication)
+   SpringApplication.run application automatically  Embedded server starts (Tomcat)
+  Default port: 8080
+
+  👉 7. Test APIs
+  Use:
+  Postman
+  Browser (for GET APIs)
+
+   “Loose coupling means reducing dependency between classes, and in
+   Spring Boot it is achieved using Dependency Injection where
+   Spring container injects objects instead of manual creation.”

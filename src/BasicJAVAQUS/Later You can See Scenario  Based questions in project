@@ -1,0 +1,94 @@
+✔ Did you use transactions? ->  yes
+ we used @Transactional in the service layer to wrap complex operations like placing an order.
+ The method saved the order, updated inventory, and sent notifications. If any step failed, Spring would roll
+ back the DB changes automatically, ensuring data consistency. We also used rollbackFor=Exception.class when
+ handling checked exceptions."
+
+✔ Which auth mechanism did you use? (JWT, OAuth2) done
+✔ Difference between authentication vs authorization? -> done
+
+✔ How do you refresh tokens? ->  we are getting token  from client ,
+usally everytime users login they use client token to access API's.
+we not generating any token are refreshing any token .
+
+
+✔ Which protocols did you use?-> HTTPS
+
+✔ What if payment service is down? (Resilience) ->
+✔ How do you store or encrypt payment data? ->  using diff PassEncoder
+✔ How did you design your REST APIs? -> CRUD
+✔ How do services communicate (REST / Message broker)?
+✔ How do you handle validations?    -> Complete.
+
+if interviewer asked whtich API's create ->
+
+Ans-> InVoice details  -> i create gettmapping   business requriment  (like CURD ,I built REST APIs )
+      Supplier details ->  business logic
+
+      Invoice API → to upload and validate invoices
+      Payment API → to initiate payment transactions
+      Payment Status API → to check transaction status
+
+ ✔✔✔✔✔✔✔“RestTemplate ✔✔✔✔✔✔✔✔
+
+ RestTemplate is a synchronous HTTP client in Spring Boot that allows applications to make RESTful API
+ calls easily. It simplifies communication between microservices by providing methods to send HTTP requests
+ and handle responses.
+
+      “In our microservice communication, we used RestTemplate. For simple scenarios we used getForObject()
+      since it returns the response body directly.
+      When we needed headers and status code for validation, we used getForEntity().”
+
+      @Configuration
+      public class AppConfig {
+
+          @Bean
+          public RestTemplate restTemplate() {
+              return new RestTemplate();
+          }
+      }
+A. Using getForObject()
+@Service
+public class PaymentService {
+
+    @Autowired
+    private RestTemplate restTemplate;
+
+    public void processPayment(Integer userId, Double amount) {
+
+        String url = "http://localhost:8081/api/users/{id}";
+
+        UserDTO user = restTemplate.getForObject(url, UserDTO.class, userId);
+
+        System.out.println("User fetched: " + user.getName());
+
+        System.out.println("Processing payment of " + amount + " for " + user.getEmail());
+    }
+}
+
+B. Using getForEntity()
+@Service
+public class PaymentService {
+
+    @Autowired
+    private RestTemplate restTemplate;
+
+    public void processPaymentWithEntity(Integer userId, Double amount) {
+
+        String url = "http://localhost:8081/api/users/{id}";
+
+        ResponseEntity<UserDTO> response =
+                restTemplate.getForEntity(url, UserDTO.class, userId);
+
+        UserDTO user = response.getBody();
+        HttpStatus status = response.getStatusCode();
+        HttpHeaders headers = response.getHeaders();
+
+        System.out.println("Status: " + status);
+        System.out.println("Headers: " + headers);
+        System.out.println("User: " + user.getName());
+        System.out.println("Payment processing for: " + user.getEmail());
+    }
+}
+✔ Body + headers + status
+

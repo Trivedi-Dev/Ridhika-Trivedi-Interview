@@ -1,0 +1,67 @@
+Flow:
+Controller
+Controller creates:
+UsernamePasswordAuthenticationToken token =
+                                        new UsernamePasswordAuthenticationToken(username, password);
+   ↓
+AuthenticationManager
+Token is passed to:
+authenticationManager.authenticate(token);
+   ↓
+AuthenticationProvider
+   ↓
+UserDetailsService + PasswordEncoder
+
+
+🎯 Interview One-Liners ⭐
+
+✔ Controller
+Controller creates: token
+Only triggers authentication, never validates
+
+✔ AuthenticationManager
+
+Delegates authentication to providers(Loops through available AuthenticationProviders)
+
+✔ AuthenticationProvider
+
+Performs actual authentication
+
+✔ UserDetailsService
+
+Loads user data from database
+
+✔ PasswordEncoder
+
+Securely compares passwords
+
+Compares password using PasswordEncoder
+
+If valid:
+Returns Authenticated Authentication object
+
+If invalid:
+Throws BadCredentialsException
+
+🔑 JWT Connection (1 line)
+
+After this flow succeeds, JWT is generated using authenticated user details.
+
+
+⭐ Full Login → JWT Flow (Easy Diagram)
+
+Client
+  ↓ (username + password)
+Controller
+  ↓
+UsernamePasswordAuthenticationToken
+  ↓
+AuthenticationManager
+  ↓
+UserDetailsService + PasswordEncoder
+  ↓
+Authentication SUCCESS
+  ↓
+Generate JWT
+  ↓
+Send JWT to Client

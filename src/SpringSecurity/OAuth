@@ -1,0 +1,102 @@
+🛡️ OAuth in Spring Security is used to authorize access to user resources through third-party
+providers without sharing passwords, commonly used for social login.
+
+why we use:-
+OAuth is used to give limited access to your data to another application without sharing your password.
+
+🛡️ OAuth + Spring Security (Use Cases)
+
+Login with Google
+Login with GitHub
+Microservices authorization
+API access between services
+
+🔑 Short Answer (Core Idea)
+
+Spring Security already knows Google & GitHub OAuth endpoints.
+ you only provide client-id & client-secret, Spring Security auto-wires everything using predefined provider metadata.
+
+ ✅ You provide (ONLY THIS):
+ spring:
+   security:
+     oauth2:
+       client:
+         registration:
+           google:
+             client-id: xxxx
+             client-secret: yyyy
+
+  🔹 4️⃣ Internally Spring builds this automatically
+  Google (internally created)
+  authorization-uri = https://accounts.google.com/o/oauth2/v2/auth
+  token-uri         = https://oauth2.googleapis.com/token
+  user-info-uri     = https://www.googleapis.com/oauth2/v3/userinfo
+  user-name-attr    = sub
+
+  GitHub (internally created)
+  authorization-uri = https://github.com/login/oauth/authorize
+  token-uri         = https://github.com/login/oauth/access_token
+  user-info-uri     = https://api.github.com/user
+  user-name-attr    = id
+
+🧠 OAuth vs JWT (CONFUSION CLEARED)
+🔹 OAuth
+
+Used for authorization
+Who allows access?
+Example: Login with Google
+
+🔹 JWT
+
+Used for authentication
+Who is the user?
+Used inside APIs
+
+👉 OAuth can use JWT as token format
+
+🛡️ OAuth in Microservices (Real Use)
+
+One service acts as Authorization Server
+Others act as Resource Servers
+Tokens shared between services
+
+❓ Interview Questions (Very Important)
+1️⃣ What problem does OAuth solve?
+
+👉 Avoids sharing user password with third-party apps
+
+2️⃣ OAuth vs Authentication?
+
+👉 OAuth is authorization, not authentication
+
+3️⃣ What is Authorization Code Flow?
+
+👉 Secure OAuth flow used for web apps
+
+4️⃣ Is OAuth secure?
+
+👉 Yes, uses tokens + HTTPS
+
+5️⃣ Can OAuth use JWT?
+
+👉 Yes, JWT is commonly used as access token
+
+🧠 Memory Trick
+
+OAuth → Permission
+
+JWT → Identity
+
+Session → Memory
+
+🔹 OAuth2
+2️⃣5️⃣ What is OAuth2?
+
+Answer:
+Authorization framework for third-party login and token-based access.
+
+2️⃣6️⃣ OAuth2 vs JWT?
+
+Answer:
+OAuth2 is a framework; JWT is a token format
+

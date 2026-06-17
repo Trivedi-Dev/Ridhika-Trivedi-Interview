@@ -1,0 +1,104 @@
+👍 Project was  monolith. but we started migrating step by step to microservices.
+
+
+***** Each microservice had its own database, exposed REST APIs, and communicated using HTTP.
+We secured APIs using JWT-based authentication.
+
+****** During migration, both monolith and microservices ran together, so there was no downtime.
+Gradually, more features were moved to microservices.
+
+******* which service you migrated first?”
+
+====   We started with Authentication and Payment APIs because they were clearly independent.
+
+independently with their own APIs and database.
+
+
+👍  wht chllenges u face during migrating monolith. to microservices.
+
+The main challenge was breaking dependencies, because in monolith all modules were tightly coupled.
+We also faced database separation issues when moving to service-specific databases.
+Managing authentication, authorization, and API communication between services was another challenge.
+
+“how did you handle it?”
+Gateway API ->
+using JWT security, proper API contracts, and centralized logging.
+
+
+“The main challenge was breaking dependencies.
+ We separated databases, replaced direct calls with REST APIs,
+and used service discovery with Netflix Eureka so services could communicate dynamically.”
+
+Microservices (new system)
+Order Service → its own DB
+User Service → its own DB
+Payment Service → its own DB
+
+Now Order Service CANNOT access User DB directly ❌
+(No cross database join allowed)
+
+So how will Order get user name?
+
+👉 Instead of DB JOIN, it calls User Service REST API .
+
+PUT → replaces the entire resource
+PATCH → updates only specific fields of the resource
+
+👉 Example:
+PUT = overwrite everything
+PATCH = change only what’s needed
+
+"""""""“Since AI is coming in, what changes do we need to make as developers / in systems?”
+
+“To make systems faster, we rely more on architecture and optimization, not just code.”
+
+What we use to make system fast
+
+1️⃣ Caching
+
+Redis
+
+In-memory cache (Caffeine / Ehcache)
+
+2️⃣ Async / Background processing
+
+@Async (Spring Boot) ,Kafka / RabbitMQ
+
+
+3️⃣ Database optimization
+
+Indexes
+
+Read replicas
+
+Connection pooling (HikariCP)
+
+4️⃣ API & network
+
+Pagination
+API Gateway
+
+5️⃣ Scaling
+
+Load Balancer
+Stateless services
+
+🔹 2xx – Success
+
+200 OK – Request successful
+201 Created – Resource created
+204 No Content – Success, no response body
+
+🔹 4xx – Client Error
+
+400 Bad Request – Invalid input
+401 Unauthorized – Not logged in
+403 Forbidden – No permission
+404 Not Found – Resource not found
+
+🔹 5xx – Server Error
+
+500 Internal Server Error
+502 Bad Gateway
+503 Service Unavailable – Server down / overloaded
+504 Gateway Timeout

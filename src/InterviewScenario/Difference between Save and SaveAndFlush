@@ -1,0 +1,20 @@
+save() = Save now, write to DB later
+
+.saves the entity in the persistence context, and the
+.SQL may be executed later when the transaction is committed.
+
+saveAndFlush() = Save now, write to DB immediately
+
+. saves the entity and immediately  executed flush
+. Database get update immediately.
+. SQL query  sent to database right away.
+
+
+ @Component
+ ** Generic spring stereotype annotation.
+ ** Spring create and manages the object in the IOC  Container .
+
+ @Repository
+ ** Used for DAO .
+ ** Perform  Database Operation and  support DATA JPA & Hibernate .
+

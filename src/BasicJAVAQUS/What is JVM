@@ -1,0 +1,294 @@
+  🔷 What is JVM
+
+
+👉 “JVM (Java Virtual Machine) is a runtime engine that executes Java bytecode and provides platform independence,
+ along with memory management through garbage collection.”
+
+Platform independence - Run the same Java code on Windows, Linux, Mac, etc.
+
+Memory management  - Automatic garbage collection to manage memory
+
+👉
+“JVM architecture works like this: First, Java source code is compiled into bytecode using javac.
+Then the Class Loader loads this bytecode into memory.
+
+
+Inside JVM, there are Runtime Data Areas like Heap, Stack, Method Area, PC Register,
+and Native Method Stack to store data during execution.
+
+After that, the Execution Engine executes the bytecode using the Interpreter and JIT Compiler,
+and Garbage Collector
+| **Interpreter**       | Reads and executes bytecode line by line              |
+| **JIT Compiler**      | Just-In-Time compilation of hot code into native code |
+| **Garbage Collector** | Cleans unused objects from the heap                   |
+
+manages memory by removing unused objects.
+
+Finally, JVM uses Native Libraries
+
+👉 There are 3 main Class Loaders in JVM ✅
+
+1. Bootstrap Class Loader
+Loads core Java classes (like java.lang, java.util)
+It is the parent of all class loaders
+
+2. Extension (Platform) Class Loader
+Loads classes from jre/lib/ext or platform libraries
+
+3. Application (System) Class Loader
+Loads classes from your application (classpath)
+
+
+  🔍 JVM Architecture
+                     Java Source Code (.java)
+                               ↓
+                     Java Compiler (javac)
+                                ↓
+                     Bytecode (.class)
+
+                     ┌───────────────────────┐
+                     │     Class Loader      │
+                     │ (loads .class file)   │
+                     └────────┬──────────────┘
+                              ↓
+                              ↓
+               ┌──────────────────────────────┐
+               │     Runtime Data Areas       │
+               │ ┌──────────────────────────┐ │
+               │ │       Method Area        │ │
+               │ ├──────────────────────────┤ │
+               │ │         Heap             │ │
+               │ ├──────────────────────────┤ │
+               │ │        Java Stack        │ │
+               │ ├──────────────────────────┤ │
+               │ │     PC Register          │ │
+               │ ├──────────────────────────┤ │
+               │ │ Native Method Stack      │ │
+               │ └──────────────────────────┘ │
+               └────────────┬─────────────────┘
+                            ↓
+                   ┌───────────────────────┐
+                   │   Execution Engine    │
+		                | Role                                                  |
+| --------------------- | ----------------------------------------------------- |
+| **Interpreter**       | Reads and executes bytecode line by line              |
+| **JIT Compiler**      | Just-In-Time compilation of hot code into native code |
+| **Garbage Collector** | Cleans unused objects from the heap                   |
+
+                   │ ┌───────────────────┐ │
+                   │ │   Interpreter     │ │
+                   │ │   JIT Compiler    │ │
+                   │ │ Garbage Collector │ │
+                   │ └───────────────────┘ │
+                   └────────┬──────────────┘
+                            ↓
+                   ┌───────────────────────┐
+                   │  Native Libraries     │
+                   └───────────────────────┘
+
+
+🧱 JRE vs JDK vs JVM — What's the Difference?
+
+| Component | Stands For               | What It Is                                   | Contains                                     |
+| --------- | ------------------------ | -------------------------------------------- | -------------------------------------------- |
+| **JVM**   | Java Virtual Machine     | Runs Java bytecode                           | Class loader, execution engine, memory areas |
+| **JRE**   | Java Runtime Environment | Runtime environment to run Java applications | JVM + core Java libraries + supporting files |
+| **JDK**   | Java Development Kit     | Full toolset to **develop** Java apps        | JRE + compiler (`javac`) + debugger + tools  |
+
+
+| Feature       | **JVM**                       | **JRE**                             | **JDK**                                    |
+| ------------- | ----------------------------- | ----------------------------------- | ------------------------------------------ |
+| Stands for    | Java Virtual Machine          | Java Runtime Environment            | Java Development Kit                       |
+| Purpose       | Executes Java bytecode        | Provides runtime for Java apps      | Provides tools to develop and run Java     |
+| Contains      | Class loader, memory, JIT, GC | JVM + Core libraries + Java classes | JRE + Compiler + Tools                     |
+| Can Run Code? | Yes (if bytecode is provided) | Yes (compiled bytecode)             | Yes                                        |
+| Can Compile?  | ❌ No                          | ❌ No                                | ✅ Yes (`javac`, etc.)                    |
+| Target Users  | Java runtime (internal use)   | End-users (running apps)            | Developers                                 |
+| Example Tools | N/A                           | `java`                              | `javac`, `jar`, `javadoc`, `jdb`, `jshell` |
+
+
+
+
+                                  Java Syntax
+
+It is a Structure . 	Everything is inside a class . Like classes, methods, variables,If condition and control flow .
+
+                 public static void main(String[] args)
+
+This is the main method in Java. It is where the program starts running.
+  ---------------------------------------------------------------------------
+| Part            | Meaning                                                  |
+| --------------- | -------------------------------------------------------- |
+| `public`        | Anyone can access this method (Java needs to access it). |
+| `static`        | Is a keyword  help to run main method  without  creating  an object to run it.                   |
+| `void`          | it is keyword used whn we do not want to  returns anything.                                      |
+| `main`          | This is Entry poin of java for JVM.
+                   When you run a Java program, the Java Virtual Machine (JVM) looks for the main method.           |
+| `String[] args` | It receives command-line arguments (optional).           |
+-----------------------------------------------------------------------------
+
+
+						🔹 What is System.out.println
+	System.out.println is used to print text or values on the screen (console).
+------------------------------------------------------------------------
+| Part        | Meaning                                                |
+| ----------- | ------------------------------------------------------ |
+| `System`    | A built-in Java class (from `java.lang`)               |
+| `out`       | A static object of `PrintStream` inside `System` class |
+| `println()` | A method that prints and moves to a new line           |
+------------------------------------------------------------------------
+
+                   🔹 What is a Java Identifier?
+A Java Identifier is the name you give to elements in your program like:  Classes , Methods ,Variables ,Objects
+An identifier is a name you create so the Java program can recognize and use something.Name things in code (like variables, methods, classes)
+
+example :-
+
+public class Student {     // 'Student' is a class identifier
+    int age = 20;          // 'age' is a variable identifier
+
+    public void showInfo() {   // 'showInfo' is a method identifier
+        System.out.println(age);
+    }
+}
+
+                      🔹 What is a Java Keyword?
+
+Java keywords are reserved words in Java that have special meanings.
+They are part of the Java language syntax and cannot be used as names for variables, classes, or methods.
+
+Like example :- class ,public	,static ,void , int , if , new , this , while , return ,else
+
+    We use keywords to:
+Define the structure of Java programs
+Perform specific operations like declaring variables, creating classes, controlling flow, etc.
+
+                    🔹 What is Java Data Type?
+
+In Java, a data type tells the compiler what kind of data a variable will store.
+
+We use data types to:
+
+💾 Allocate memory correctly
+
+✅ Ensure correct operations (like math, text handling)
+
+🛡️ Avoid errors (type mismatch)
+
+🧠 Make the code clear and readable
+
+Types of Data Types in Java
+
+✅ 1. Primitive Data Types (Basic built-in types):
+--------------------------------------------------------------------
+| Data Type | Description                 | Example                |
+| --------- | --------------------------- | ---------------------- |
+| `int`     | Integer numbers             | `int x = 10;`          |
+| `float`   | Decimal numbers             | `float f = 5.5f;`      |
+| `double`  | Bigger decimal numbers      | `double d = 10.99;`    |
+| `char`    | Single character            | `char c = 'A';`        |
+| `boolean` | True or false value         | `boolean b = true;`    |
+| `byte`    | Small integer (-128 to 127) | `byte b = 100;`        |
+| `short`   | Small integer               | `short s = 2000;`      |
+| `long`    | Large integer               | `long l = 123456789L;` |
+--------------------------------------------------------------------
+
+✅ 2. Non-Primitive (Reference) Data Types:
+-----------------------------------------------------------------
+| Type        | Example         | Description                   |
+| ----------- | --------------- | ----------------------------- |
+| `String`    | `"Hello"`       | Sequence of characters        |
+| `Array`     | `{1, 2, 3}`     | Collection of same data type  |
+| `Class`     | `new MyClass()` | Custom objects                |
+| `Interface` | —               | Defines behavior but not data |
+-----------------------------------------------------------------
+
+                  🔹 What is a Java Variable?
+
+In Java, a variable is a name that refers to a memory location where data is stored.
+
+We use variables to:
+
+💾 Store data (like numbers, names, etc.)
+
+🔁 Reuse values multiple times
+
+📦 Assign meaningful names to data (like age, salary)
+
+🔄 Change values during program execution
+
+🔹 Types of Variables in Java
+===========================================================================================================
+| Type                  | Description                                | Example                            |
+| --------------------- | ------------------------------------------ | ---------------------------------- |
+| **Local Variable**    | Declared inside a method/block             | Only accessible inside that method |
+| **Instance Variable** | Declared inside a class but outside method | Belongs to an object               |
+| **Static Variable**   | Declared using `static` keyword            | Belongs to the class (shared)      |
+-----------------------------------------------------------------------------------------------------------
+
+               🔹 Scope of Variables in Java – Explained Simply
+The scope of a variable defines where in the code the variable can be accessed or used.
+
+🔸 1. Local Variables
+✅ Declared inside a method, constructor, or block.
+⛔ Not accessible outside that method/block.
+💡 Used for temporary values.
+
+🔸 2. Instance Variables
+✅ Declared inside a class, but outside any method.
+⛔ Not static.
+🎯 Belong to the object (each object gets its own copy).
+
+🔸 3. Static Variables (Class Variables)
+✅ Declared with static keyword in a class.
+🔁 Shared across all objects of the class.
+🌐 Accessible without creating an object.
+
+                 🔹 What is a Java Operator?
+In Java, an operator is a special symbol used to perform operations on variables and values.
+
+👉 Example: +, -, *, /, ==, > etc.
+
+//🔹 Why We Use toString() in Java:By default, printing an object gives something like ClassName@HashCode.
+The toString() method can be overridden to return meaningful info.
+When you use System.out.println(obj);, Java internally calls obj.toString().
+
+In Java, the return keyword is used to exit from a method and optionally pass a value back to the caller.
+
+🔍 JVM Architecture
+
+
+             ┌──────────────────────────────┐
+             │     Runtime Data Areas       │
+             │ ┌──────────────────────────┐ │
+             │ │       Method Area        │ │
+             │ ├──────────────────────────┤ │
+             │ │          Heap            │ │
+             │ ├──────────────────────────┤ │
+             │ │       Java Stack         │ │
+             │ ├──────────────────────────┤ │
+             │ │      PC Register         │ │
+             │ ├──────────────────────────┤ │
+             │ │   Native Method Stack    │ │
+             │ └──────────────────────────┘ │
+             └────────────┬─────────────────┘
+                          ↓
+                 ┌───────────────────────┐
+                 │   Execution Engine    │
+                 │                       │
+                 │ ┌───────────────────┐ │
+                 │ │   Interpreter     │ │
+                 │ │ (line by line)    │ │
+                 │ ├───────────────────┤ │
+                 │ │   JIT Compiler    │ │
+                 │ │ (hot code → native)│ │
+                 │ ├───────────────────┤ │
+                 │ │ Garbage Collector │ │
+                 │ │ (memory cleanup)  │ │
+                 │ └───────────────────┘ │
+                 └────────┬──────────────┘
+                          ↓
+                 ┌───────────────────────┐
+                 │   Native Libraries    │
+                 │   (JNI support)       │
+                 └───────────────────────┘

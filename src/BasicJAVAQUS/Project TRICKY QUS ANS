@@ -1,0 +1,121 @@
+Qus -> If a team member is unavailable and I have to handle the task,
+First I understand the business requirement from the client, before starting development.
+
+ ANS -> Since my project is a Freight Audit / Payment Audit system, I will confirm:
+
+• What exact issue or change is required? (new feature, bug fix, or data correction)
+• I ask which invoice/payment records are affected?
+• From what date the change should be applied? (very important in audit systems)
+• Any sample file, transaction ID, or invoice example they can provide
+• Expected output , and timeline.
+• After confirming requirement, I proceed with development or fix.
+
+
+Qus -> UAT = User Acceptance Testing →
+
+Ans -> In UAT, client tests the system and we support them.
+
+💡  UAT (User Acceptance Testing) is the final phase of testing where actual business users or
+clients validate whether the application meets their requirements and is ready for production.
+
+In my project (flight audit payment system), during UAT we ensure that complete payment flow,
+ audit calculations, and reports are working correctly as per business expectations.
+
+If users find any issues or want new features, we raise a Change Request (CR) in tools like Jira or ServiceNow,
+
+1. ❓ Who performs UAT?
+
+👉 Answer: UAT is performed by business users, clients, or product owners, not developers.
+
+2. ❓ Difference between QA testing and UAT?
+
+👉 Answer: QA testing verifies the system technically (bugs, functionality),
+while UAT validates whether the system meets business requirements.
+
+3. ❓ What happens if a bug is found in UAT?
+
+👉 Answer:  The issue is logged (usually in Jira/ServiceNow), fixed by the dev team, and then re-tested before final approval.
+
+#### For example ####
+ in payment audit system: client may ask to add a new audit rule,
+ Adding extra column in payment format → valid business change ✅
+ Changing invoice validation logic → functional requirement change ✅
+ or change invoice validation logic — this will be handled through a CR.
+
+ 1️⃣ Where we raise CR?
+
+  We raised CR in ServiceNow/Jira to formally track client change.
+  I analyzed requirement, checked impacted modules, implemented code,
+  tested in UAT, and after client approval we released to production.
+
+
+So basically:
+payment audit system =>>>> Invoice comes → system audits → approve/reject → then payment.
+
+  ####  In our freight audit payment system,  we are sending one items India to Dubai via  ship  ,
+ So for these items there is shipping charges we are getting  invoices ********
+
+ Our system checks the invoice details (rate, distance, fuel surcharge, taxes, duplicate charges, etc.)
+ and validates them with the contract rules.
+
+ 👉 “How did you implement it technically?”
+
+ Short answer:
+ “I used Spring Boot REST APIs to process invoice data,
+  fetched contract details using JPA queries, applied validation logic in service layer,
+   and stored audit results in database.”
+
+   “In our Freight Audit Payment System, once shipment invoice was received,
+    our backend API validated the invoice against contract rules stored in database.
+     The system checked freight rate, surcharge percentage, tax calculations, and duplicate invoices.
+     If mismatches were found, it generated exceptions for finance review.
+      For validated invoices, the system calculated final payable amount and processed payment.
+   Each stage updated status and maintained audit logs for compliance.”
+
+ If everything is correct → payment is approved.
+ If mismatch found → it is flagged or rejected for review.
+
+ QUS ->>>>>>> ITIL process ->>> for production support & service management.
+
+  Yes, I worked in ITIL process — mainly Incident Management and Change Management.
+
+  When a production issue occurred, we analyzed logs and metrics (Grafana). If users were impacted,
+  we raised an incident in ServiceNow and coordinated with DevOps/DB teams to resolve it.
+  For production issues we raised incidents in ServiceNow .
+
+ For any new requirement or modification from the client, we created a Change Request (CR),
+ and deployed after UAT approval.
+
+
+ 🔴 ServiceNow → used after deployment (production support).
+ We raise incidents and change requests when system has issues.
+ ServiceNow is a cloud-based ITSM tool used to manage incidents, service requests, problems, and change requests.
+ It is used across development, testing (UAT), and production environments to streamline IT operations.
+
+ 🔴 Jira → used during development.
+
+ JIRA is an issue tracking and project management tool developed by Atlassian.
+ It is widely used in Agile methodologies like Scrum to manage tasks, bugs, and user stories.
+ We use JIRA to create, update, and track tickets, plan sprints, and monitor progress during development.
+
+ ✅ Jira - Jira is an issue-tracking and project management tool
+  that supports Agile methodologies like Scrum and Kanban. Teams use it to manage sprints, user stories, and bugs.
+  Developers create tasks, stories, and bugs and work in sprints.
+
+ I used Jira to create and update tickets, track bugs, and update the status of tasks.
+ the workflow stages like To-Do, In-Progress, and Done, so the team can track work status and progress.
+
+ Sprint board is used to track who is working on which task and
+ what is the current status of the work in the sprint.
+
+ It usually has columns like:
+ To Do → In Progress → Testing → Done.
+
+*** If they ask what exactly you did in Jira
+   Say:
+ picked task from sprint board , moved ticket status , updated comments
+
+ attached screenshots/logs
+
+ marked resolved after testing
+

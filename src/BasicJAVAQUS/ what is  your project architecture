@@ -1,0 +1,124 @@
+2️⃣ Architecture Layers
+
+1🔹 API Layer
+We expose Rest APIs to handle Operation or
+Handles incoming requests (invoice, payment, supplier) Management
+
+2🔹Service  Layer
+
+Explain 2–3 services (very important):
+
+Example:
+Invoice Service → Handles invoice data
+Audit Service → Validates business rules
+Payment Service → Processes payment
+
+
+3 🔹 Security Layer
+Spring Security used
+JWT token comes from client
+Token validated using filters before processing request
+
+
+4️ 🔹 Database Layer
+ Each Services interacts with database using Hibernate / JPA
+Each microservice has its own DB (if true)
+
+5️ 🔹 Communication
+Services communicate synchronously using(REST template) that easily call  REST APIs, .
+(Optional) Kafka / messaging (if used)
+
+6️⃣ Error Handling / Reliability
+
+Retry mechanism
+Logging
+Exception handling
+
+✅ Final Answer ------->>>>>
+
+🔹In my project, we built a freight audit and payment system using Spring Boot.
+Initially, the application was designed as a monolithic architecture, but as the system grew,
+we started transitioning towards a microservices architecture to improve scalability, maintainability, and loose coupling.
+
+🔹At the top, we had the API layer, where we exposed REST endpoints to handle operations like invoice management,
+payment processing, and supplier-related requests. This layer was responsible for receiving client requests and
+routing them to the appropriate services.
+
+💡💡💡💡💡 if asked like wht  Invoice management, payment processing, and supplier-related you did ??????
+✅ 1. Invoice Management – what I handled
+“In invoice management, I worked on APIs “Basically, I handled creation, validation, and status management of invoices.”
+
+👉 Creating invoices from uploaded freight data
+👉 Fetching invoice details for  UI and reports
+👉 Updating invoice status (e.g., pending, approved, rejected)
+
+✅ 2. Payment Processing – what I handled
+“In payment processing, I worked on: “I handled payment initiation, status tracking, and failure handling.”
+
+👉Handling payment status (success, failed, retry cases)
+👉Maintaining transaction records for each payment
+
+✅ 3. Supplier-related Requests
+“I handled supplier data management and validations linked to invoices and payments.
+
+👉Validating supplier eligibility before processing payments
+👉Validating details like amount, tax, duplicate invoices, and contract rules
+
+🔹Next, we had the service layer, which contained the core business logic.
+For example, the Invoice Service handled invoice-related operations, the Payment Service managed payment processing,
+and the Audit Service was responsible for business validations and logging.
+
+🔹We also implemented a security layer using Spring Security.
+Authentication was handled using JWT tokens, which were sent by the client and validated through
+filters before processing any request.
+
+🔹we used the database layer  Each Services interacts with database using Hibernate / JPA.
+In the microservices architecture, each service had its own database to ensure data isolation and better scalability.
+
+🔹For inter-service communication, we primarily used synchronous REST calls using RestTemplate and WebClient.
+
+🔹Additionally, we implemented global exception handling to manage errors consistently across all services
+
+“🎯🎯Along with backend development, I had exposure to Angular where I worked  on integrating REST APIs ,
+handling role-based views  and understanding of end-to-end UI flows.”
+“I mainly worked on Angular 14  frontend integration tasks.”
+Features like components, services, HttpClient, observables, directives, routing, and forms are heavily used there.
+
+
+🎯🎯🎯🎯🎯🎯🎯🎯🎯“Backend APIs were synchronous, but frontend handled calls asynchronously
+💡💡“Even though I didn’t explicitly write async logic, Angular HttpClient works asynchronously using Observables.
+💡💡I used subscribe() to handle API responses ,
+
+
+✅ If they are checking hands-on JWT understanding.
+
+At the API layer, we use a Spring Security filter (OncePerRequestFilter) to intercept incoming requests,
+extract and validate the token. If the token is valid, we set authentication in the SecurityContext.
+After that, the request is forwarded to the service layer,
+where authorization is enforced using role-based access (like @PreAuthorize).
+The service layer does not validate the token again but relies on the security context set at the API layer.”
+
+🔹 Simple Flow (Understand This Clearly)
+Login API
+User → sends username/password
+Server → generates JWT
+Client Stores Token
+Next Requests
+
+Client sends:
+
+Authorization: Bearer <JWT_TOKEN>
+API Layer (Filter)
+Extract token
+Validate token
+Set authentication
+Service Layer
+Uses roles/permissions
+
+Example:
+
+@PreAuthorize("hasRole('ADMIN')")
+
+
+
+

@@ -1,0 +1,75 @@
+🆚 Primary Key vs Foreign Key
+
+🔑 Primary Key
+
+Uniquely identifies each row in a table
+Cannot be NULL
+Must be unique
+Only one Primary Key per table
+
+What is index ?
+Difference btw UNION &  UNION ALL
+
+🔗 Foreign Key
+
+Used to link one table to another
+Can have duplicate values
+Can be NULL
+References Primary Key of another table.
+A table can have multiple Foreign Keys
+
+
+🆚 SQL vs NoSQL
+
+🗄️ SQL (Relational Databases)
+SQL (Structured Query Language)
+SQL databases store data in tables (rows & columns)
+Schema-based (fixed structure).
+Uses JOINs.
+Examples: MySQL, PostgreSQL, Oracle.
+Relations using Primary & Foreign keys
+
+📦 NoSQL (Non-Relational Databases)
+Non-relational database (document, key-value, column, graph).
+Schema-less (flexible structure).
+Horizontal scaling.
+Examples: MongoDB, Cassandra, Redis.
+
+🆚 Difference between DELETE, TRUNCATE, and DROP?
+
+DELETE: Removes rows from a table (can use WHERE). Transactional (can rollback).
+TRUNCATE: Removes all rows quickly. Cannot use WHERE. Not logged fully, cannot rollback easily.
+DROP: Deletes the table structure + data permanently.
+
+🆚 Difference between HAVING and WHERE clause
+
+WHERE: Filters rows before grouping.
+HAVING: Filters rows after grouping (with aggregates).
+
+🆚 Difference between CHAR and VARCHAR
+
+CHAR(n): Fixed length. Pads with spaces. Faster but wastes memory.
+VARCHAR(n): Variable length. Stores exact size. Saves space but slightly slower.
+
+| Feature         | **CHAR**                              | **VARCHAR**               |
+| --------------- | ------------------------------------- | ------------------------- |
+| **Full form**   | Character                             | Variable Character        |
+| **Length**      | Fixed length                          | Variable length           |
+| **Storage**     | Always uses the defined size          | Uses only required space  |
+| **Padding**     | Adds extra spaces if value is shorter | No extra spaces added     |
+| **Performance** | Slightly faster for fixed-size data   | Slightly slower than CHAR |
+| **Use case**    | When data length is always the same   | When data length varies   |
+
+
+Simple Rule to Remember 🧠
+Primary Key → INT
+Names / Text → VARCHAR
+Money → DECIMAL
+
+INT uses less memory than VARCHAR
+Indexing on INT is faster
+
+🆚Difference between INT and BIGINT
+
+
+

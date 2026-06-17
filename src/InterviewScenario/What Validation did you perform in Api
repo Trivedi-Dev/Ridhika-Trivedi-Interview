@@ -1,0 +1,35 @@
+If the interviewer What Validation did you perform in Api?
+
+ ## I had both Field-Level Validations and business Validation.
+
+ "Field-level validations are usually placed in the Request DTO (Data Transfer Object)
+ using Bean Validation annotations such as @NotNull, @NotBlank
+
+Ans-> Field-Level Validations
+. Supplier ID should not be null .
+. Invoice number Should not be Empty .
+.Invoice amount should be greater then zero.
+
+*** business Validation
+1. Check whether the supplier exists and is active
+
+Approach:
+Query the Supplier table using the supplier ID.
+If no record is found, throw an exception.
+ example ::---
+ if (supplier == null) {
+     throw new Exception("Supplier not found");
+ }
+ 2. Check for duplicate invoice numbers
+Approach:
+ Search the Invoice table for the given invoice number.
+ If the invoice number already exists, reject the request.
+
+ 3. Verify that the invoice amount is within the allowed limit
+ Approach:
+ Get the maximum allowed amount from configuration or business rules.
+ Compare the invoice amount with the limit.
+
+ example ::---
+ double maxLimit = 100000;
+ if (invoiceAmount > maxLimit) {

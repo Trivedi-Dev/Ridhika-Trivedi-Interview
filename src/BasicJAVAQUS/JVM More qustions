@@ -1,0 +1,11 @@
+✅ when we get a out of memory error in Java?
+
+👉 “OutOfMemoryError happens when JVM cannot allocate memory for new objects and GC cannot free enough memory.”
+
+1-> Heap space full
+** creating too many objects.
+** objects not getting  GC
+
+2-> Memory leak
+**  objects are still referenced but not used.
+** GC can not clean .

@@ -1,0 +1,27 @@
+
+Push
+commit
+add
+remove
+pull
+branch
+marge
+create
+
+
+1️⃣ clone
+git clone <repository-url>
+Why: Used to copy a remote repository to your local machine.
+
+2️⃣ add
+git add .
+Why: Used to add files to the staging area before committing.
+
+3️⃣ commit
+git commit -m "message"
+Why: Used to save staged changes permanently in the local repository.
+
+4️⃣ push
+
+git push origin main
+Why: Used to upload local commits to the remote repository.

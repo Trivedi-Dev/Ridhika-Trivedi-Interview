@@ -1,0 +1,28 @@
+How to Answer Properly (Strong Interview Version)
+
+If interviewer asks:
+
+❓ How did you optimize performance?
+
+You say:
+
+👉 “In our Freight Audit Payment System, we optimized performance using multiple techniques.
+We added proper database indexing, optimized queries, and also implemented Ehcache as a second-level cache to reduce
+frequent database hits.”
+
+❓ Why did you use Ehcache?
+
+Then say:
+
+👉 “Some master data like freight rates, vendor details, and payment configurations were frequently read but rarely updated.
+So we used Ehcache (Hibernate second-level cache) to store that data in JVM heap memory.
+This reduced repeated database calls and improved response time.”
+
+Important 🚨
+
+If you say:
+
+“Ehcache internally uses caching”
+Better line:
+
+“Ehcache stores frequently accessed data in JVM memory, reducing database load and improving performance.”

@@ -1,0 +1,39 @@
+🔹 1. Filter (Spring Security uses this heavily)
+✅ What is it?
+
+A Filter is part of the Servlet API, not Spring-specific.
+
+🔍 Flow:
+Client → Filter → DispatcherServlet → Controller
+
+Security works using a chain of filters (Filter Chain)
+Example:
+Authentication filter
+JWT filter
+Authorization filter
+
+👉 That’s why security happens before controller
+
+🔹 2. Interceptor
+✅ What is it?
+
+A Spring MVC component used to intercept requests at the controller level.
+
+🔍 Flow:
+Client → Filter → DispatcherServlet → Interceptor → Controller
+
+🧩 Filter (Security Gate at Building Entrance)
+Check ID before entering building
+Used for:
+Authentication (JWT, OAuth)
+Logging
+CORS
+🧩 Interceptor (Security at Office Room)
+Check access to specific room
+Used for:
+Role-based access
+Controller-specific logic
+
+🎯 One-Line Answer (If interviewer wants short)
+
+“We used filters in Spring Security for authentication, especially JWT validation, and interceptors for request logging.”

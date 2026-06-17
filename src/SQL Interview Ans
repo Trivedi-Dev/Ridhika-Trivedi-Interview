@@ -1,0 +1,76 @@
+👉 What is a transaction in SQL? Explain ACID properties.
+
+Transaction = Group of operations performed as a single unit.
+that follows ACID properties to ensure data consistency.
+
+👉 ACID:
+Atomicity → All or nothing.A transaction is treated as one single unit ,
+             Either all operations succeed or none happen .
+Consistency → Database remains valid.
+Isolation → Transactions don’t affect each other. Multiple transactions run independently
+Durability → Once committed, data is permanent.
+
+👉 Difference Between Table and View in SQL.
+
+✅ Use Table when:
+
+You need to store data permanently
+
+Data will be inserted, updated, deleted frequently
+
+✅ Use View when:
+
+You want to simplify complex queries
+
+You want to hide sensitive data
+
+You want read-only access
+
+👉 Stored Procedure vs. Function
+
+👉 Stored Procedure:
+Can return multiple values, supports transactions,
+and is mainly used to implement business logic and data modification.
+
+Function:
+Returns a single value, does not support transactions,
+and is mainly used for calculations and reusable logic in SQL queries.
+
+👉 GROUP BY
+Used to groups similar data and returns one row per group.and apply aggregate functions on each group.
+To apply aggregate functions like:
+COUNT() ,SUM() ,AVG() ,MIN(),MAX()
+
+👉 ORDER BY
+Used to arranges query results in ascending or descending order based on one or more columns.
+
+👉  Normalization vs Denormalization
+
+| Normalization                        | Denormalization                     |
+| ------------------------------------ | ----------------------------------- |
+| Removes **duplicate data**           | Allows **duplicate data**           |
+| Splits data into **multiple tables** | Combines data into **fewer tables** |
+| Improves **data consistency**        | Improves **query performance**      |
+| Uses **JOINs**                       | Fewer or no JOINs                   |
+| Best for **OLTP systems**            | Best for **OLAP / reporting**       |
+| Reduces data anomalies               | Can cause data inconsistency        |
+
+👉 Difference between OLTP and OLAP
+
+👉 OLTP (Online Transaction Processing)
+Handles day-to-day transactions.
+Normalized schema, many small queries.
+Example: Banking system.
+
+👉 OLAP (Online Analytical Processing)
+Handles analysis/reporting.
+Denormalized schema, few large queries.
+Example: Data warehouse.
+
+
+
+
+
+
+
+

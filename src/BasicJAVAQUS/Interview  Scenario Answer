@@ -1,0 +1,123 @@
+
+✅ if Ridhi wanted to change some code but faced an environment permission issue
+
+⭐ STAR Answer – Clarity & Collaborative Approach
+
+Situation:
+“In our Freight Audit Payment System project, one of my teammates needed to deploy a code change,
+but she didn’t have access to the UAT environment.”
+
+Task:
+“My responsibility was to help ensure the deployment could happen without delay by resolving the access issue.”
+
+Action:
+“I first discussed with her to clearly understand the change and its impact.
+Then, I raised an access request through Jira by creating a detailed ticket, including user information,
+ required environment (UAT), type of access, and justification.
+I also ensured the ticket was properly assigned to the DevOps team and followed up for faster processing.
+Meanwhile, I reviewed the code from our side to confirm everything was ready for deployment.”
+
+Result:
+“Once the access was granted, we proceeded with the deployment smoothly without any delay,
+ ensuring the release timeline was maintained.”
+
+ ✅ If interviewer asks: “Have you used Waterfall?”
+
+ You can say confidently:
+ “No, in my project we followed Agile methodology, mainly Scrum model.”
+
+ ✅ If interviewer asks: “Why Agile in Payment/Audit system?”
+
+ You can say:
+
+“Even though it was a payment audit system
+there were frequent change requests from business team related to fare rules,port handling charges, penalties, and tax calculations.
+So Agile helped us deliver changes in small sprints and get continuous feedback.”
+
+ ✅ What you did in Agile (Project Based Answer)
+
+ “In our project, we worked in 2-week sprints.
+ Where  We had daily stand-ups to discuss progress and  Requirements  in sprint planning.
+ I worked on developing assigned user stories like invoice validation and payment processing modules.
+  and sprint review meetings.
+fixed defects within the sprint cycle, and supported deployment to UAT.”
+
+✅ If they ask about Payment Processing user story
+
+“In the payment processing user story, I implemented logic to calculate final payable amount after validation,
+updated invoice status, and triggered payment request to finance system.”
+
+logic example:
+Final Payable Amount =
+   Base Invoice Amount
+ + Taxes (GST)
+ + Port Handling Charges
+ + Other Applicable Charges
+ - Penalties (if delay)
+ - Discounts (if any)
+
+✅ Which Validations I Performed Before Calculation
+It validates invoice details like amount, tax, vendor details,
+duplicate invoice check, and Invoice approval status before allowing payment processing.”
+
+✔ Mandatory fields (tax, charges) are not null
+
+✅ Short & Strong Answer
+
+“In the invoice validation user story, my task was to implement backend logic to verify freight invoices against contract rules.
+
+I developed a Spring Boot REST API, fetched contract rates from database, compared freight charges,
+ surcharge percentage, and tax values. If mismatch was found,
+I marked the invoice as ‘Exception’; otherwise, it was approved for payment.”
+
+
+✅ Simple Interview Answer
+
+“In our Agile Scrum process, we estimated story points during sprint planning using team discussion and planning poker technique.
+
+We considered complexity, development effort, dependencies, and testing impact before assigning story points.”
+
+✅ User Story vs Task (Simple Difference)
+🔹 User Story
+
+Describes what feature needs to be developed ,built and its business value.”
+feature:->
+
+It validates invoice details like amount, tax, vendor details,
+duplicate invoice check, and approval status before allowing payment processing.”
+
+Written from user’s perspective
+
+Example (Your Project):
+“As a finance user, I want invoice validation, so that incorrect payments are avoided.”
+
+🔹 Task
+
+Describes technical work needed to complete the user story
+
+Created by developers , Focuses on implementation
+
+Example Tasks for above user story:
+Create invoice validation API ,Write business logic for freight rate check Create database query for contract rate
+
+“Contract rate is the pre-agreed freight charge between company and vendor.
+We validated invoice amount against contract rate to prevent overbilling and ensure payment accuracy.”
+
+🔹 Example
+
+Contract rate in DB = ₹50 per kg
+Shipment weight = 1000 kg
+
+Expected freight = 50 × 1000 = ₹50,000
+
+If vendor invoice shows ₹60,000 ❌
+→ System raises mismatch error
+→ Sent for finance review
+
+This avoids overpayment.
+
+
+
+
+
+

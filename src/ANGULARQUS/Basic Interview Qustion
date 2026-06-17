@@ -1,0 +1,89 @@
+🔥 1. Basic Angular Questions (Very Common)
+
+👉 Q: What is Angular?
+👉 “Angular is a frontend framework used to build single-page applications using TypeScript.
+ It follows component-based architecture.”
+
+👉 Q: What is a component?
+👉“A component is an independent unit  that controls a part of the UI.
+ It contain into 3 parts .like HTML (View ), TypeScript (logic), and CSS (styling).”
+
+ 👉 Q: What is a service ?
+👉“A service in Angular is used to handle business logic and shared operations like API calls and data handling.
+It helps keep components clean and allows code reuse across the application.”
+
+👉 Q: What is a module?
+👉 “A module groups related components, services, and functionality. The root module is AppModule.”
+““In Angular, a module is used to groups related components and  services together.
+ It helps organize the application and manage dependencies.
+ Every Angular app has a root module called AppModule, and we can also create feature modules for specific functionality.”
+
+ 👉 Q: What is a AppModule?
+ “AppModule is the root module of an Angular application. It is the main module where the application starts.”
+
+
+🔥 2. Your REAL Work Area (Important – They WILL ask)
+✅ HttpClient (MOST IMPORTANT)
+
+🔥 2. How does Angular call backend APIs?
+👉“Angular uses HttpClient to call REST APIs. It returns an Observable, and we use subscribe() to handle the response.”
+
+👉 Q: Why use a service instead of calling API directly in component?
+ ** Service handles API logic, and component handles UI. It improves maintainability and reuse.”
+
+
+👉 Q: What is Observable?
+👉“Observable is used to handle asynchronous data streams in Angular.”
+“HttpClient returns data as an Observable, which is asynchronous .
+We use subscribe() to get the response.”
+We use  asynchronously handle responses without blocking the main thread.
+
+👉 Q: Difference between Observable and Promise?
+
+** Observable → multiple values, cancellable
+** Promise → single value, not cancellable
+
+🔥 3. What is data binding?
+
+“Data binding is used to connect data between the component (TypeScript) and the template (HTML),
+allows data to flow between TypeScript and HTML.”
+
+👉🔥 Types of Data Binding
+Interpolation → {{ value }} (Use To display data)
+Property Binding → [value]="data" (TS → HTML)(Use to pass data to a property in the template)
+Event Binding → (click)="method()" (HTML → TS)(Use to listen to events from the UI)
+Two-way Binding → [(ngModel)]="data" (Use to sync data between the component and the template using ngModel)
+
+👉🔥What is  DOM ??
+DOM stands for Document Object Model, which represents the HTML page as a tree structure.
+Angular interacts with the DOM using data binding and change detection.
+Whenever component data changes, Angular automatically updates the DOM.
+
+👉🔥Types of Directives in Angular (important)
+
+There are 3 types:
+
+✅ 1. Component Directive
+👉“A component is a directive with a template (HTML). It controls a part of the UI.”
+
+✅ 2. Structural Directive (⭐ very important)
+👉 Change the structure of DOM(Document Object Model.)
+
+Examples:
+*ngIf →Used for conditional rendering
+*ngFor →Used to loop through list and display data
+*ngSwitch → multiple conditions
+
+✅ 3. Attribute Directive
+👉 Change appearance or behavior
+Examples:
+ngClass → add CSS classes
+ngStyle → apply styles
+
+
+
+
+
+
+
+

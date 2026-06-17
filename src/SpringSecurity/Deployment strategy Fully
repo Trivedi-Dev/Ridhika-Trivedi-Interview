@@ -1,0 +1,32 @@
+🎯 Final polished version (best to speak)
+👉 Just slightly refined:
+“
+In our project, we followed a CI/CD deployment strategy using Jenkins.
+I was not directly handling manual deployments, as everything was automated.
+
+I create a feature branch, implement changes, and push the code to the Git repository.
+Then I raise a Pull Request to merge into the develop branch.
+
+Once the PR is raised, the Jenkins CI pipeline is triggered automatically.
+It performs build, unit testing, code quality checks using SonarQube, security scans, and dependency validation.
+
+If any stage fails, I fix the issue and push the code again.
+
+After all checks pass, the code is reviewed and approved, the PR is merged into the develop branch.
+
+Post-merge, the CD pipeline automatically deploys the code to the Dev environment.
+
+We verify the changes in Dev, then the build is promoted to SAT where testers perform integration testing.
+and after SAT sign-off, it is deployed to UAT where business users validate it.
+”
+
+👉 “SAT stands for System Integration Testing.”
+🎯 👉 “SAT is System Integration Testing where the entire system is tested end-to-end to verify integration between modules.”
+
+🎯👉 “I’m not directly responsible for executing SAT,
+but I actively support it by fixing issues and ensuring smooth integration.”
+
+🔍 Your role in SAT:
+Fix bugs found by testers ,Debug integration issues
+Support API-related problems
+Sometimes validate logs or data

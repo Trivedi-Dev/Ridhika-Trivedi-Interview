@@ -1,0 +1,93 @@
+1️⃣ SELECT – Fetch data
+
+SELECT * FROM employees;
+👉 Gets all columns and all rows
+
+SELECT name, salary FROM employees;
+👉 Gets only name and salary
+
+2️⃣ WHERE – Filter rows
+SELECT * FROM employees WHERE department = 'IT';
+
+👉 Only employees from IT
+SELECT * FROM employees WHERE salary > 45000;
+
+3️⃣ AND / OR / NOT
+
+SELECT * FROM employees
+WHERE department = 'IT' AND salary > 55000;
+
+SELECT * FROM employees
+WHERE department = 'IT' OR department = 'HR';
+
+4️⃣ DISTINCT – Remove duplicates
+SELECT DISTINCT department FROM employees;
+
+
+👉 Shows unique departments
+
+5️⃣ ORDER BY – Sorting
+SELECT * FROM employees ORDER BY salary ASC;
+
+SELECT * FROM employees ORDER BY salary DESC;
+
+6️⃣ LIMIT – Limit rows (MySQL)
+SELECT * FROM employees LIMIT 2;
+
+
+👉 First 2 records
+
+7️⃣ Aggregate Functions
+Function	Meaning
+COUNT()	Number of rows
+SUM()	Total
+AVG()	Average
+MAX()	Highest
+MIN()	Lowest
+SELECT COUNT(*) FROM employees;
+
+SELECT AVG(salary) FROM employees;
+
+8️⃣ GROUP BY – Group data
+SELECT department, AVG(salary)
+FROM employees
+GROUP BY department;
+
+
+👉 Average salary per department
+
+9️⃣ HAVING – Filter groups
+SELECT department, AVG(salary)
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 45000;
+
+
+👉 Filters after GROUP BY
+
+🔟 INSERT – Add data
+INSERT INTO employees (emp_id, name, department, salary, age)
+VALUES (4, 'Gita', 'Finance', 55000, 27);
+
+1️⃣1️⃣ UPDATE – Modify data
+UPDATE employees
+SET salary = 65000
+WHERE emp_id = 3;
+
+1️⃣2️⃣ DELETE – Remove data
+DELETE FROM employees WHERE emp_id = 2;
+
+1️⃣3️⃣ LIKE – Pattern matching
+
+SELECT * FROM employees WHERE name LIKE 'S%';
+👉 Names starting with S
+
+SELECT * FROM employees WHERE name LIKE '%a';
+👉 Names ending with a
+
+1️⃣4️⃣ IN / BETWEEN
+SELECT * FROM employees WHERE department IN ('IT','HR');
+
+SELECT * FROM employees WHERE salary BETWEEN 40000 AND 60000;
+
+

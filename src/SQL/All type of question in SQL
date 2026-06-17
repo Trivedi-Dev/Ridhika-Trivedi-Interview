@@ -1,0 +1,84 @@
+select count(dep_id) from department;
+select sum(salary) from employee;
+select sum(dep_id) from department;
+select avg(salary) from employee where salary = (Select max(salary) from employee) ;
+select avg(dep_id) from department ;
+select max(salary) from employee;
+select min(salary) from employee;
+select  DISTINCT salary from employee order by salary desc limit 1 offset 2;
+
+
+🔹 Basic SQL Questions
+
+What is SQL?
+What are the different types of SQL commands?
+DDL, DML, DQL, DCL, TCL
+Difference between DELETE, TRUNCATE, and DROP?
+What is a primary key?
+What is a foreign key?
+Can a table have multiple primary keys?
+What is a unique key?
+What is NULL in SQL?
+Difference between CHAR and VARCHAR?
+What is a constraint? Name some constraints.
+ NOT NULL ,UNIQUE ,PRIMARY KEY ,FOREIGN KEY
+
+ How to get only unique records using SQL?
+ To get only unique records in SQL, you mainly use DISTINCT.
+
+🔹 Short Concept Questions
+
+What is normalization?
+Explain 1NF, 2NF, 3NF
+What is denormalization?
+What is a view?
+Difference between view and table?
+What is stored procedure?
+What is a transaction?
+What is ACID property?
+What is GROUP BY?
+What is ORDER BY?
+
+🔹 JOIN Questions (Must Know)
+
+What is a JOIN?
+Types of JOINs in SQL?
+INNER, LEFT, RIGHT, FULL
+Difference between INNER JOIN and LEFT JOIN?
+How to fetch employee name and department name?
+What is a self join?
+What is a cross join?
+3️⃣ Find employees from IT department
+SELECT e.*
+FROM employees e
+JOIN departments d
+ON e.dept_id = d.dept_id
+WHERE d.dept_name = 'IT';
+
+
+🔹 Query-Based Questions (Very Important)
+1️⃣ Fetch all employees
+2️⃣ Fetch employee names and salaries
+4️⃣ Find employees whose salary > 50000
+5️⃣ Find employees without manager
+🔹 AGGREGATE FUNCTIONS
+6️⃣ Find highest salary
+Find highest salary by emp name .
+7️⃣ Find average salary
+Find avg salary by emp name .
+8️⃣ Count total employees
+9️⃣ Count employees per department
+🔟 Find department-wise average salary
+1️⃣1️⃣ Find second highest salary
+1️⃣2️⃣ Find employees earning more than average salary
+1️⃣3️⃣ Find employees joined after 2021
+1️⃣4️⃣ Find highest salary in each department
+1️⃣5️⃣ Find department having more than 3 employees
+How to get employees whose salary is greater than average salary?
+How to remove duplicate rows from a table?
+Find employees earning more than their manager
+Find department with highest average salary
+Find employees hired in last 1 year
+Find duplicate emails in a table
+Find employees without department
+How to rename a column in SQL?

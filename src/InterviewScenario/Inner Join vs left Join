@@ -1,0 +1,4 @@
+| Inner Join                                     | Left Join                                                                          |
+| -----------------------------------------------| ---------------------------------------------------------------------------------- |
+|Returns only matching records from both tables. | Returns all records from the left table and matching records from the right table. |
+| Non-matching records are excluded.             | Non-matching records from the right table return `NULL`.                           |

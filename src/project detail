@@ -1,0 +1,25 @@
+My project is freight  Audit System That's call global payment system .
+
+My Roles and Responsibilities are basically that I take all the Requirements from the client and then
+I start Development and I work on API’s, Back End side. Authentication and Authorization etc.
+
+
+I was responsible for building the backend services using Java, Spring Boot, and Hibernate and Microservies.
+basically that I take all the Requirements from the client
+Worked on API development in Spring Boot.
+Built secure authentication & authorization for APIs.
+Created Postman collections for testing.
+
+I used API’s -> Payment API’s
+I am using oracle , MySQL in my application.
+
+
+My Contribution / Story Explanation:
+
+During development I observed that some APIs were taking too long to respond.
+After investigation I found slow SQL queries were the main reason.
+
+So I use :
+Analyzed slow queries using MySQL execution plan.
+Optimized queries using proper indexing.
+Reduced unnecessary joins.

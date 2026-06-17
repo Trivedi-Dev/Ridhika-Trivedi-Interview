@@ -1,0 +1,114 @@
+Filter- intercept the request before reaching controller
+        Used for authentication, authorization, CSRF protection, etc.
+
+        important Spring Security Filters
+        Spring Security includes multiple filters, but the key ones are:
+
+        Filter Name	                                          Description
+        SecurityContextPersistenceFilter	            Manages security context between requests.
+        UsernamePasswordAuthenticationFilter	          Handles username/password-based authentication.
+        BasicAuthenticationFilter	                      Processes HTTP Basic authentication.
+        BearerTokenAuthenticationFilter	                         Handles JWT and OAuth2 token authentication.
+        CsrfFilter	                                        Protects against CSRF attacks.
+        LogoutFilter	                                     Handles user logout.
+        ExceptionTranslationFilter	                  Converts authentication/authorization exceptions into HTTP responses.
+
+
+
+Segmentation -> we use  Segmentation
+in Spring Security  that refers to security configurations based on different conditions such -
+as user roles, API endpoints, authentication mechanisms, etc.
+Types of Segmentation:
+Role-Based Access Control (RBAC)
+
+Different users get different permissions based on their roles.
+Example:
+http.authorizeHttpRequests(auth -> auth
+    .requestMatchers("/admin/**").hasRole("ADMIN")
+    .requestMatchers("/user/**").hasRole("USER")
+    .anyRequest().authenticated()
+);
+URL-Based Segmentation
+
+Restrict access based on URL patterns.
+Example:
+http.authorizeHttpRequests(auth -> auth
+    .requestMatchers("/public/**").permitAll()
+    .requestMatchers("/secure/**").authenticated()
+);
+Method-Level Security (Annotation-Based Segmentation)
+
+Using annotations for securing specific methods.
+Example:
+@PreAuthorize("hasRole('ADMIN')")
+public String secureMethod() {
+    return "Admin Access Only";
+}
+
+✅ Interview Answer (Where + How)
+
+“We implemented RBAC using Spring Security at both the controller level and in the security configuration.”
+
+🔹 Where?
+At Controller Layer (most common)
+We used annotations like @PreAuthorize directly on APIs
+
+@PreAuthorize("hasRole('ADMIN')")
+@PostMapping("/approve-payment")
+public String approvePayment() {
+    return "Payment Approved";
+}
+
+In Security Configuration
+Defined URL-based access rules
+
+🎯 Final Polished Answer
+
+“In our project, RBAC was implemented using Spring Security at both controller and configuration levels.
+At the controller level, we used @PreAuthorize annotations to restrict access—for example,
+only ADMIN users could approve payments.
+
+At the configuration level, we defined URL-based access rules using requestMatchers.
+The roles were extracted from the JWT after validation and mapped to authorities,
+which Spring Security used to enforce access control.”
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+How does Spring Boot integrate with Spring Security?
+👉 Spring Boot integrates with Spring Security using auto-configuration, enabling default security settings when security
+ dependencies are present and allowing easy customization.
+
+ 🔹 Best Practices
+ 2️⃣9️⃣ How do you secure microservices?
+
+ Answer:
+ Using API Gateway + JWT + centralized authentication.
+
+
+ 🔹 Advanced / Scenario-Based
+ 3️⃣1️⃣ How to allow public and private APIs?
+
+ Answer:
+ By configuring URL-based authorization rules.
+
+ 3️⃣2️⃣ How do you customize login flow?
+
+ Answer:
+ By overriding default security configuration.
+
+ 3️⃣3️⃣ What happens if AuthenticationManager fails?
+
+ Answer:
+ Throws authentication exception and request is blocked.

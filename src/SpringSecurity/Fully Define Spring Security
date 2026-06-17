@@ -1,0 +1,159 @@
+🔐 Spring Security
+
+👉 What is Spring Security?
+Spring Security is a framework that secures Spring applications by handling authentication, authorization,
+session management, and protection against common security attacks.
+
+🤔 Why do we need Spring Security?
+
+Because applications handle: User data , Payments ,Admin operations
+
+So we must:
+
+Stop unauthorized access,Control roles & permissions ,Protect against hacking attacks .
+
+👉 Spring Security does all this automatically + safely.
+
+1️⃣ Authentication – Who are you?
+
+Checks user identity
+
+Example:
+Username & password
+
+ using -> JWT token ,form-based login, HTTP Basic, OAuth ,Database (JDBC)
+
+If authentication fails → access denied
+
+👉 Example: Username & Password check
+
+2️⃣ Authorization (What can you access?)
+
+Decides permissions
+
+Based on:
+Roles (ROLE_USER, ROLE_ADMIN)
+
+Authorities
+Configured using: Annotations (@PreAuthorize)
+
+👉 Example:
+ADMIN → delete
+USER → read
+
+3️⃣ How Spring Security Works (Behind the Scene)
+
+Every request goes through a security filter
+
+Filter checks:
+Is user logged in?
+Does user have permission?
+Only then request reaches Controller
+👉 This happens before business logic
+
+🔄 Flow of Request
+
+Client Request
+     ↓
+SecurityFilterChain
+     ↓
+[Authentication Filter]
+     ↓
+[Authorization Filter]
+     ↓
+[CSRF Filter]
+     ↓
+[Session Management Filter]  // 1️⃣ Session Fixation Protection
+
+      ↓                        Attack: Hacker steals session ID before login.
+
+   Controller                   ✅ Solution: Spring Security changes the session ID after login.
+
+                                Using -> [ sessionFixation().migrateSession() ]
+
+
+
+🛡️ Protection from Attacks
+
+It provides protection against common web application security :
+
+CSRF [cross-site request forgery] – fake requests
+cross-site scripting (XSS) – script attacks
+Clickjacking
+Session fixation
+
+You don’t need to write extra code –
+Spring Security enables this by default.
+
+Integration with Spring ecosystem: Spring Security seamlessly integrates with other Spring projects like
+Spring Boot, Spring MVC, and Spring Data, making it easier to incorporate security features into Spring-based
+applications.
+
+
+🔴 CSRF Example (Bank) - CSRF is a security attack where an attacker tricks a logged-in user into sending unauthorized requests,
+ and Spring Security prevents it using CSRF tokens.
+
+User logged into bank
+
+Opens malicious website
+
+Fake request sent: transferMoney
+Browser sends session cookie
+Money transferred ❌
+
+👉 Solved by CSRF Token ,Validates every request
+
+🔴 XSS Example (Comment Box)
+
+User enters:  script
+
+<script>alert("Hacked")</script>
+
+Script saved in DB
+Other users open page
+Script runs in browser ❌
+
+👉 Solved by input validation ,Security headers
+
+🛡️ How Spring Security Helps
+
+CSRF Protection
+
+Enabled by default
+Uses CSRF token
+Validates every request
+
+XSS Protection
+
+Security headers
+Input validation
+Escaping output
+
+⚙️ When to Disable CSRF (Interview Favorite)
+
+Disable CSRF when: Using JWT ,REST APIs
+
+- Clickjacking is a web security attack where a
+user is tricked into clicking something different from what they see on the screen.
+Attacker creates a fake or harmless-looking page
+A real website (like a bank or social media site) is loaded inside it using an invisible iframe
+User thinks they are clicking a normal button.
+
+
+Session Fixation -  is an attack where an attacker forces a victim to use a known session ID,
+ allowing the attacker to hijack the session after login.
+Spring Security protects against session fixation by default.
+Using :->
+           .sessionFixation().migrateSession()
+
+
+
+| Annotation       | Check Time    | Flexibility |
+| ---------------- | ------------- | ----------- |
+| `@PreAuthorize`  | Before method | ⭐⭐⭐⭐⭐       |
+| `@PostAuthorize` | After method  | ⭐⭐⭐⭐        |
+| `@Secured`       | Before        | ⭐⭐          |
+| `@RolesAllowed`  | Before        | ⭐⭐          |
+
+
+Gabrage collctor -> method also ,

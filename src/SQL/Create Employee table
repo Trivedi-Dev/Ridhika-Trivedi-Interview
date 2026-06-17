@@ -1,0 +1,44 @@
+---- Department Table
+CREATE TABLE departments (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50)
+);
+
+---- Employees Table
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(100),
+    dept_id INT,
+    manager_id INT,
+    salary DECIMAL(10,2),
+    hire_date DATE,
+    FOREIGN KEY (dept_id) REFERENCES departments(dept_id),
+    FOREIGN KEY (manager_id) REFERENCES employees(emp_id)
+);
+
+
+📌 Insert Sample Data
+
+-- Insert Departments
+INSERT INTO departments (dept_id, dept_name) VALUES
+(1, 'IT'),
+(2, 'HR'),
+(3, 'Finance');
+
+INSERT INTO employees (emp_id, emp_name, dept_id, manager_id, salary, hire_date) VALUES
+(101, 'Alice',   1, NULL, 75000, '2020-01-15'),
+(102, 'Bob',     1, 101, 50000, '2021-03-10'),
+(103, 'Charlie', 1, 101, 48000, '2022-06-20'),
+(104, 'David',   2, NULL, 65000, '2019-11-25'),
+(105, 'Eva',     2, 104, 40000, '2021-07-01'),
+(106, 'Frank',   2, 104, 42000, '2022-02-17'),
+(107, 'Grace',   3, NULL, 80000, '2018-09-12'),
+(108, 'Helen',   3, 107, 55000, '2020-12-05'),
+(109, 'Ian',     3, 107, 47000, '2021-09-15'),
+(110, 'Jack',    1, 101, 51000, '2023-01-01');
+
+
+
+
+
+

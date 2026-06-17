@@ -1,0 +1,103 @@
+🧪 SQL CODING PRACTICE (INTERVIEW LEVEL)
+🔹 BASIC LEVEL
+1️⃣ Fetch all employees
+SELECT * FROM Employee;
+
+2️⃣ Fetch employee names and salaries
+SELECT emp_name, salary FROM Employee;
+
+3️⃣ Find employees from IT department
+SELECT *
+FROM Employee
+WHERE dep_id = 2;
+
+4️⃣ Find employees whose salary > 50000
+SELECT *
+FROM Employee
+WHERE salary > 50000;
+
+5️⃣ Find employees without manager
+SELECT *
+FROM Employee
+WHERE manager_id IS NULL;
+
+🔹 AGGREGATE FUNCTIONS
+6️⃣ Find highest salary
+SELECT MAX(salary) FROM Employee;
+
+7️⃣ Find average salary
+SELECT AVG(salary) FROM Employee;
+
+8️⃣ Count total employees
+SELECT COUNT(*) FROM Employee;
+
+9️⃣ Count employees per department
+SELECT dep_id, COUNT(*)
+FROM Employee
+GROUP BY dep_id;
+
+🔟 Find department-wise average salary
+SELECT dep_id, AVG(salary)
+FROM Employee
+GROUP BY dep_id;
+
+🔹 INTERMEDIATE (IMPORTANT FOR INTERVIEW)
+1️⃣1️⃣ Find second highest salary
+SELECT MAX(salary)
+FROM Employee
+WHERE salary < (SELECT MAX(salary) FROM Employee);
+
+1️⃣2️⃣ Find employees earning more than average salary
+SELECT *
+FROM Employee
+WHERE salary > (SELECT AVG(salary) FROM Employee);
+
+1️⃣3️⃣ Find employees joined after 2021
+SELECT *
+FROM Employee
+WHERE joining_date > '2021-01-01';
+
+1️⃣4️⃣ Find highest salary in each department
+SELECT dep_id, MAX(salary)
+FROM Employee
+GROUP BY dep_id;
+
+1️⃣5️⃣ Find department having more than 3 employees
+SELECT dep_id
+FROM Employee
+GROUP BY dep_id
+HAVING COUNT(*) > 3;
+
+
+select * from employees;
+select  emp_name  ,salary from  employees;
+select * from employees where salary >50000;
+select emp_name  from employees where salary >60000;
+select * from employees where manager_id is null;
+select  max(salary) from employees;
+select  emp_name ,salary  from employees where salary =(select max(salary) from employees);
+select avg(salary) from employees;
+ select emp_name ,avg(salary) from employees group by emp_name;
+select  count(*) from employees;
+select dept_id ,count(*) from employees  group By dept_id ;
+ select dept_id,salary from employees where salary =(select avg(salary)from employees);
+ select dept_id,avg(salary) from employees group by dept_id;
+ select distinct salary from employees order by salary Desc limit 1 offset 1;
+select *  from employees where salary > ( select avg(salary) from employees);
+select * from employees where hire_date >'2021-01-01';
+select max(salary) from employees group By dept_id;
+select dept_id from employees  group By dept_id having count(*) >3;
+select max(salary) from employees where salary > (select avg(salary) from employees)
+Find employees earning more than their manager
+
+ select emp_id , salary , manager_id
+ from employees
+ where salary < (select salary from employees  WHERE emp_id = manager_id)
+
+ Find department with highest average salary
+
+ SELECT dept_id, AVG(salary) AS avg_salary
+ FROM employees
+ GROUP BY dept_id
+ ORDER BY avg_salary DESC
+ LIMIT 1;

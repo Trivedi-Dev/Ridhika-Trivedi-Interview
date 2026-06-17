@@ -1,0 +1,23 @@
+👉“Spring Boot Security is used to secure applications by providing authentication and authorization.
+It is built on top of Spring Security and protects APIs and web applications from unauthorized access.”
+
+🔐 Key Concepts (very important)
+
+** Authentication (Who are you?)
+Verifies user identity (username/password, JWT, OAuth)
+
+** Authorization (What can you access?)
+Decides permissions (roles like ADMIN, USER)
+
+⚙️ How it works internally
+
+👉
+“When a request comes, Spring Security filters intercept it.
+  The user is authenticated, and then authorization is checked. If valid, the request is allowed; otherwise, it is rejected.”
+
+🧱 Main Components
+Security Filter Chain → Intercepts every request
+UserDetailsService → Loads user data
+PasswordEncoder → Encrypts passwords
+AuthenticationManager → Validates credentials
+
