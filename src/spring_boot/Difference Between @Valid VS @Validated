@@ -1,0 +1,97 @@
+✅ 🔥 Core Difference
+
+👉 @Valid
+
+Comes from Java Bean Validation (JSR-380)
+
+Used for basic validation
+
+Does NOT support validation groups
+
+👉 @Validated
+
+Comes from Spring Framework
+
+Supports validation groups
+
+Used for advanced/conditional validation
+
+🔹 Where @Valid is used
+
+✔ Mostly used in Controller DTO validation
+
+@PostMapping("/user")
+public ResponseEntity<?> save(@Valid @RequestBody UserDTO dto) {
+}
+👉 Simple validation → use @Valid
+
+🔹 Where @Validated is used
+
+✔ Used in:Controller (when using groups)
+          Service layer (for method-level validation)
+
+🔥 Example 1: Controller with @Validated
+@PostMapping("/create")
+public void create(@Validated(Create.class) @RequestBody UserDTO dto) {
+}
+
+👉 Here:
+✔ @Validated is used in controller, not service
+
+🔥 Example 2: Service Layer (Only @Validated works)
+@Service
+@Validated
+class UserService {
+
+    public void process(@NotNull String name) {
+    }
+}
+
+👉 This works because:
+✔ Spring enables method-level validation
+
+🎯 Final Verdict
+👉 “@Valid comes from Java Bean Validation and is used for simple validation,
+  It does not support validation groups.
+“@Valid is used for basic DTO validation and in controllers for simple validation .
+
+
+👉 @Validated is a Spring annotation that supports validation groups and method-level validation.
+@Validated when we need advanced scenarios like create/update or service-layer validation.”
+
+“method-level validation”?
+👉 It means validating the parameters of a method (not DTO), usually in the service layer.
+@Service
+@Validated   // important
+class UserService {
+
+    public void process(@NotNull String name, @Min(18) int age) {
+        System.out.println("Processing user");
+    }
+}
+
+"supports validation groups"?
+👉  What this means
+
+✅ Step 1: Create Groups
+interface Create {}
+interface Update {}
+✅ Step 2: Use in DTO
+class UserDTO {
+
+    @NotNull(groups = Update.class)
+    private Long id;
+
+    @NotNull(groups = Create.class)
+    private String name;
+}
+
+👉 During Create API
+
+name → required ✅
+id → NOT required ❌
+
+👉 During Update API
+
+id → required ✅
+name → optional ❌

@@ -1,0 +1,22 @@
+ *********************** SessionFactory vs Session (Hibernate) *************************
+
+👍 SessionFactory
+
+It is a heavyweight, thread-safe object.
+
+Created once at application startup.
+
+Used to create Session objects.
+
+Shared across the whole application.
+
+👍 Session
+
+It is a lightweight, NOT thread-safe object.
+
+Created per request / per transaction.
+
+Used to perform DB operations (save, update, delete, fetch).
+
+Closed after work is done.
+

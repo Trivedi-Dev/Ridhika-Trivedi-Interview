@@ -1,0 +1,100 @@
+🌱 What is Spring Data JPA? Java Persistence API
+
+➡️ Framework in Spring to work with database
+➡️ Helps you perform CRUD (Create, Read, Update, Delete)
+➡️ You don’t write SQL, Spring creates it
+➡️ You don’t write DAO implementation, Spring creates it
+➡️ You only write interface → Spring gives ready methods
+
+DAO → Data Access Object
+A separate class that handles database operations -insert, update, delete, select
+
+
+⚠️ Disadvantages
+❌ 1. Limited Control
+Sometimes you need special SQL → method names not enough.
+
+❌ 2. Complex Queries Hard
+For joins or big custom queries, you still need @Query.
+
+📄 What is Paging? (Very Simple Words)
+
+➡️ Paging means showing data page by page instead of all at once.
+
+📌 In One Line
+
+CrudRepository → Only CRUD
+
+PagingAndSortingRepository → CRUD + Pagination/Sorting
+
+JpaRepository → Full features (CRUD + Paging + Sorting + Extra JPA)
+
+👉 Mostly JpaRepository
+Because it has everything you need.
+
+🌱 What is Spring AOP? (Simple Words)
+
+➡️ AOP = Aspect Oriented Programming
+➡️ Used to add common code (logging, security, transactions)
+➡️ Without writing that code inside every method
+➡️ Helps remove duplicate code
+➡️ Makes code clean and modular
+
+⭐ Important AOP Terms (Easy Keywords)
+1️⃣ Aspect
+
+Class containing the common code
+
+Example: LoggingAspect
+
+2️⃣ Join Point
+
+Where you want to apply AOP
+
+In Spring → always method execution
+
+3️⃣ Advice
+
+What action you want to apply
+
+Example: before method, after method
+
+4️⃣ Pointcut
+
+Rule to select methods
+
+Example: apply AOP on all methods of service package
+
+5️⃣ Target Object
+
+The actual object whose methods are being advised
+
+6️⃣ Proxy
+
+Spring creates a wrapper object to apply AOP
+
+Uses JDK Proxy or CGLIB
+
+7️⃣ Weaving
+
+Applying aspect to target
+
+In Spring → done at runtime
+
+
+DispatcherServlet = Traffic Police of your web application.
+
+🚦 What it does?
+
+When a user sends a request:
+
+DispatcherServlet receives the request first
+(just like a traffic police standing in the middle)
+
+It decides which controller should handle the request.
+
+Sends the request to that controller.
+
+Gets the response back from the controller.
+
+Returns the final response (view / JSON) to the browser.

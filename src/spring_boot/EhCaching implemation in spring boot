@@ -1,0 +1,106 @@
+In our project we are using Ehcache - we used it to cache frequently accessed data and improve performance
+ by reducing redundant database calls.
+
+❓ Why did you choose Ehcache?
+
+ Answer:
+ I chose Ehcache because it integrates  with Hibernate second-level caching,  lightweight, easy to configure
+ data is stored in JVM memory for very fast access,
+ configuration is simple, and no external cache server is required.”
+ Ehcache runs inside the same Spring Boot application (JVM), so you don’t need a separate cache server like Redis.
+
+
+ *************** (Step-by-Step) ***************
+
+ step 1️⃣ - Add requried dependecny in pom.xml
+
+ <!-- Spring Boot Cache -->
+
+ <dependency>
+     <groupId>org.springframework.boot</groupId>
+     <artifactId>spring-boot-starter-cache</artifactId>
+ </dependency>
+
+ <!-- Ehcache -->
+
+ <dependency>
+     <groupId>org.ehcache</groupId>
+     <artifactId>ehcache</artifactId>
+ </dependency>
+
+step 2️⃣ -In main class
+         @SpringBootApplication
+         @EnableCaching -> When we use @EnableCaching, Spring creates AOP proxies that intercept methods annotated
+          with @Cacheable, @CachePut, and @CacheEvict to apply caching logic before or after method execution.
+
+Step 3️⃣ - Ehcache Configuration (ehcache.xml)
+
+📁 src/main/resources/ehcache.xml
+
+👉 ehcache.xml is used to define how the cache behaves —
+ size, expiry time, memory type, and cache names — outside the Java code.
+
+ 🔥 Why XML instead of Java code?
+ ✅ Advantages of ehcache.xml
+   Reason	               Benefit
+ External config	Change cache rules without recompiling
+ Clean  code	     No cache logic hardcoded
+
+ 🧪 What happens if we don’t use ehcache.xml?
+
+ Spring will:
+
+ Create cache with default settings , Unlimited memory
+ No expiry ,  Poor performance control
+
+🔥Note -> We use XML because it lets us change cache settings (TTL, size, eviction) without changing code or
+ redeploying the app.
+  Java config needs code changes .
+
+
+Step - 4️⃣ Entity Class (As we create  CRUD )
+
+@Entity
+public class Employee {
+    @Id
+    private Long id;
+    private String name;
+    private double salary;
+
+    // getters & setters
+}
+
+ Step- 5️⃣ Repository (As we create  CRUD )
+
+
+Step - 6️⃣ Service Layer (Caching happens here 🔥)
+   @Service
+   public class EmployeeService {
+
+       @Autowired
+       private EmployeeRepository repository;
+
+       // 🔹 CACHEABLE (Read  cache)
+       @Cacheable(value = "employeeCache", key = "#id")
+       public Employee getEmployee(Long id) {
+           System.out.println("Fetching from DB...");
+           return repository.findById(id)
+                   .orElseThrow(() -> new RuntimeException("Employee not found"));
+       }
+
+       // 🔹 CACHE PUT (update cache)
+       @CachePut(value = "employeeCache", key = "#employee.id")
+       public Employee updateEmployee(Employee employee) {
+           return repository.save(employee);
+       }
+
+       // 🔹 CACHE EVICT (remove from cache)
+       @CacheEvict(value = "employeeCache", key = "#id")
+       public void deleteEmployee(Long id) {
+           repository.deleteById(id);
+       }
+   }
+ Step - 7️⃣ Controller(As we create  CRUD )
+
+
+

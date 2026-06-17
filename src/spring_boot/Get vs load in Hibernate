@@ -1,0 +1,92 @@
+Hibernate get() fetches the entity eagerly and hits the DB immediately, returning null if not found.
+In contrast, load() returns a proxy and delays the DB hit until the entity is accessed — but throws an
+exception if the record doesn't exist. I use get() when I need the actual data right away and load() when
+I'm okay with lazy loading or need a proxy for efficiency."
+
+
+
+✅ What is Association  or  relationships exist in jpa ?
+* OneToOne
+* OneToMany
+* ManyToOne
+* ManyToMany
+
+ ✅ “What validation did you use in DTO?”
+
+ Answer:
+👉 “In DTOs, I used Bean Validation annotations like @NotNull, @NotEmpty, @Size, @Email, and @Pattern
+to validate incoming request data. I used @Valid in the controller to trigger validation. For some cases,
+I also used @Validated to handle validation groups like create and update operations.”
+
+👉 “@Valid tells Spring to check the DTO fields before executing the method.”
+👉 “I used @Valid for automatic DTO validation and @Validated for group-based validation like create and update operations.”
+Request comes with data
+
+@Valid checks:
+@NotNull
+@Email
+
+If valid ✅ → method runs
+If invalid ❌ → error returned (method not executed)
+
+  👉 “I used Bean Validation annotations with @Valid for DTO validation and @Validated for group-based validation.”
+
+  💡 If you want to sound more experienced (add this line)
+  👉 “We also handled validation errors globally using @ControllerAdvice to return proper error responses.”
+
+ ✅  What modelMapper does ?
+
+  Answer :
+ ModelMapper automatically maps data between DTO and Entity objects to avoid manual field-by-field mapping.
+
+ 👉 avoid manual field-by-field mapping.
+ User user = new User();
+ user.setName(dto.getName());
+ user.setEmail(dto.getEmail());
+
+ Entity represents the database structure, while DTO represents the API request/response.
+ Using DTO prevents exposing sensitive fields and keeps layers loosely coupled.
+
+DTO → used in controller (input/output)
+Entity → used in database (JPA)
+
+ Example idea:
+
+ Entity → may contain id, password, createdDate, internal fields
+ DTO → may contain only name and email (what client needs)
+
+  ✅ “What kind of business logic did you write in the Service layer
+
+  Answer:
+ “In the service layer, we implement business logic such as validating business rules(forExample-> Validate invoice amount),
+  for example verifying payment status before processing, performing necessary calculations for Example->
+  (like *Check contract rate ,Calculate tax ,Add port handling charges)
+   and coordinating with the repository layer to save or fetch data from the database.”
+
+
+  Example (from payment / invoice type system):
+  * Validate invoice amount
+  *Check contract rate
+  *Calculate tax
+  *Add port handling charges
+  *Verify payment status before processing
+  *Call repository to save or fetch data
+
+  ✅ “What  Controller Does” ?
+
+“The controller handles incoming requests, validates input using DTOs,
+delegates processing to the service layer, and returns the response to the client.”
+
+
+What Controller actually does
+  Receives HTTP requests (GET, POST, PUT, DELETE)
+  Accepts DTO request data
+  Performs validation using @Valid
+  Calls the Service layer
+  Returns response to client
+
+  ✅ One-line interview answer:
+
+   The Controller receives client requests (REST API calls), validates input, calls the service layer for business logic,
+  and returns the response to the client.
+

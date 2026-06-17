@@ -1,0 +1,44 @@
+
+ 🧠 1. What it does
+ "@Transactional is used to manage database transactions in Spring. It ensures that all operations inside a method
+  are executed in a single transaction context. If any exception occurs, the transaction is rolled back automatically."
+
+ ⚙️ 2. How it works under the hood
+ "Spring uses AOP (Aspect-Oriented Programming) proxies to wrap the method annotated with @Transactional. Before
+ the method executes, Spring opens a transaction. If the method completes successfully, it commits. If a runtime
+ exception occurs, it rolls back the transaction."
+
+ 📌 3. Where and how to use
+ Can be applied at class or method level.
+
+ Typically used in Service layer (not recommended in DAO layer directly).
+
+ In my project, we used @Transactional in the service layer to wrap complex operations like placing an order.
+ The method saved the order, updated inventory, and sent notifications. If any step failed, Spring would roll
+ back the DB changes automatically, ensuring data consistency. We also used rollbackFor=Exception.class when
+ handling checked exceptions."
+
+
+  1. Programmatic Transaction API (TransactionTemplate / PlatformTransactionManager)
+  | Method             | Description                                       |
+  | ------------------ | ------------------------------------------------- |
+  | `getTransaction()` | Begins a new transaction or joins an existing one |
+  | `commit()`         | Commits the transaction                           |
+  | `rollback()`       | Rolls back the transaction                        |
+
+
+  🔥🔥 Filter vs Interceptor vs AOP in Spring Boot
+
+  🔥 Quick Difference Table (Best for Interview)
+
+ | Feature     | Filter                | Interceptor            | AOP                     |
+ | ----------- | --------------------- | ---------------------- | ----------------------- |
+ | Level       | Servlet               | Spring MVC             | Application (Method)    |
+ | Runs Before | DispatcherServlet     | Controller             | Method execution        |
+ | Access      | HTTP request/response | Controller + Model     | Method arguments        |
+ | Use Case    | Request preprocessing | Controller logic check | Business logic handling |
+
+  🎯 Simple 1-Line Difference (Super Important)
+  Filter → Works on HTTP request before Spring
+  Interceptor → Works before/after controller
+  AOP → Works inside method logic

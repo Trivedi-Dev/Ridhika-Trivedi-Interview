@@ -1,0 +1,84 @@
+✅ What is application.properties in Spring Boot?
+
+** It is a configuration file in a Spring Boot project where you write settings for your application.
+
+File location:
+src/main/resources/application.properties
+
+We use it to configure things without writing code.
+
+Examples:
+
+Database connection
+Server port
+Logging/URL
+JPA settings
+You can change behavior of your application without touching Java code.
+
+✅ What is application.yml in Spring Boot?
+
+** application.yml is another way to write Spring Boot configuration
+(similar to application.properties) — but in a cleaner, structured format.
+
+File location:
+src/main/resources/application.yml
+
+⭐ Advantages of application.yml (Easy)
+✅ Easy to read
+Looks like a tree structure → more understandable.
+
+✅ Supports complex data
+Lists, nested configs, arrays are easier.
+
+✅ Less repeating
+You don’t need to repeat spring.datasource again and again.
+
+✅ Recommended for big projects
+Teams prefer YML for clean and organized configuration.
+
+🔥 application.properties vs application.yml
+
+                                          application.properties                     application.yml
+
+ ✅ 1. Format                           Key-value format                             Tree / Structured format
+                                        You repeat the same prefix many times:          Group things:
+
+
+  🔸 Using application.properties
+  server.port=8081
+  spring.datasource.url=jdbc:mysql://localhost:3306/test
+  spring.datasource.username=root
+  spring.datasource.password=1234
+  spring.jpa.show-sql=true
+
+🔸 Using application.yml
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/test
+    username: root
+    password: 1234
+
+  jpa:
+    show-sql: true
+
+
+➡️ More clean, more structured.
+
+✅ 6. Which one is better? (Easy answer)
+✔️ If you are a beginner → use application.properties
+✔️ If your project is small → use properties
+✔️ If your project is big OR you want clean config → use application.yml
+
+
+✅ How to configure the port number of a Spring Boot application?
+Answer: By default, the embedded server starts on port 8080, however
+ you can change it by defining a property in application.properties file .
+
+
+✅ Where to put HTML and JavaScript files in a Spring Boot application?
+
+ Answer:👉 HTML → templates folder
+        👉 JS/CSS/Images → static folder

@@ -1,0 +1,100 @@
+✅ What is RestTemplate? (Simple Words)
+
+👉 RestTemplate = Tool to call another REST API from your Spring Boot application.
+
+** Helps you send HTTP requests (GET, POST, PUT, DELETE)
+** Converts API JSON → Java Object automatically
+
+📌 Why use RestTemplate? (Simple Words)
+
+To call another API programmatically
+
+To get data from another service
+
+To send data to another service
+
+Automatically maps response to POJO
+
+Handles request, setup execution,  return responses.
+
+
+
+
+🟦 Why it matters in microservices?
+
+“In microservices, we need visibility and monitoring. Actuator exposes endpoints so tools can monitor health,
+ metrics, and failures across services.”
+
+✅ Spring Boot Actuator is a module that provides production-ready endpoints to monitor and manage the application.
+
+It exposes endpoints like:
+
+/health → application health status
+/info → application information
+/metrics → performance metrics
+/env → environment properties
+/beans → Spring beans info
+
+These endpoints help in monitoring, debugging, and managing applications in production.
+
+Example _____>
+In microservices, tools like load balancers or service discovery (e.g., Eureka, Kubernetes)
+use the Actuator /health endpoint to check whether a service is healthy and route traffic accordingly.
+
+ using loadBlancing
+
+🟦 Super Simple Short Version (if interviewer wants short reply):
+
+“Actuator helps us check application health and performance without writing extra code.”
+
+
+
+⭐ Real-Time Microservice Example (Very Simple)
+
+We have 3 microservices:
+
+Order Service ,Payment Service ,Invoice Service
+They talk to each other.
+
+🟦 Scenario: Payment Service Database is Slow
+Without health check:
+
+Requests keep going to Payment Service
+It becomes slow
+Customer waits or gets failure
+Whole flow gets stuck
+
+🟩 With health check:
+
+Here’s what happens:
+
+STEP 1: Payment exposes /health
+
+When everything is fine:
+
+status = UP
+
+STEP 2: DB becomes slow
+
+Now health check returns:
+
+status = DOWN
+
+STEP 3: Load balancer sees it's DOWN
+✔ stops sending requests to that instance
+✔ waits until it becomes healthy again
+
+STEP 4: Other instance continues
+
+If you have more than one instance:
+
+Instance-1 = DOWN
+Instance-2 = UP
+
+Traffic goes only to Instance-2 → System still works.
+
+STEP 5: Auto Recovery
+When DB is normal again:
+status = UP
+Load balancer adds it back automatically.
+

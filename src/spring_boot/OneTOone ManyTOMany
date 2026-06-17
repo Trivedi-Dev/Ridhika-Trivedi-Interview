@@ -1,0 +1,77 @@
+1🔹 1. One-to-One Relationship
+
+ 👉 One entity is linked to exactly one other entity
+
+ Example: Person ↔ Passport
+
+ class Person {
+     id
+     name
+
+     oneToOne -> Passport (mappedBy = "person")
+ }
+
+ class Passport {
+     id
+     passportNumber
+
+     oneToOne
+     joinColumn(person_id)
+ }
+ 🔹 2. One-to-Many Relationship
+
+ 👉 One parent → multiple children
+
+ Example: Department → Employees
+
+ class Department {
+     id
+     name
+
+     oneToMany -> List<Employee> (mappedBy = "department")
+ }
+
+ class Employee {
+     id
+     name
+
+     manyToOne
+     joinColumn(department_id)
+ }
+ 🔹 3. Many-to-One Relationship
+
+ 👉 Many entities belong to one parent
+
+ (Already shown above, but separately:)
+
+ class Employee {
+     id
+     name
+
+     manyToOne -> Department
+     joinColumn(department_id)
+ }
+ 🔹 4. Many-to-Many Relationship
+
+ 👉 Many ↔ Many (uses join table)
+
+ Example: Student ↔ Course
+
+ class Student {
+     id
+     name
+
+     manyToMany
+     joinTable(
+         name = "student_course",
+         joinColumn = student_id,
+         inverseJoinColumn = course_id
+     )
+ }
+
+ class Course {
+     id
+     title
+
+     manyToMany (mappedBy = "students")
+ }

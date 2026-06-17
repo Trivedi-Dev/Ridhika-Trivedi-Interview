@@ -1,0 +1,47 @@
+⭐ What is a RESTful API?
+
+RESTful API = Fast, simple, JSON-based API that uses URLs + HTTP methods to communicate between client and server.
+
+RESTful API = API that follows 6 REST rules: client-server, stateless, cacheable,
+uniform interface, layered system, and optional code-on-demand.
+
+🔹 1. Client–Server
+Meaning:
+Client (mobile/web) and server (backend) should be separate.
+
+🔹 2. Stateless
+Meaning:
+Server does not remember previous requests.
+
+🔹 3. Cacheable
+Meaning:
+Response should tell whether it can be cached or not.
+
+Cache = Reuse old response
+Faster performance
+Less server load
+
+👉 Example: Product list can be cached.
+
+🔹 4. Uniform Interface
+
+Meaning:
+Use same, simple rules everywhere.
+Same URL pattern
+Same data format
+Same methods (GET, POST, PUT, DELETE)
+
+🔹 5. Layered System
+
+Meaning:
+API may have Multiple layers hidden from client
+Security layer
+Cache layer
+Load balancer
+Database layer
+
+🔹 6. Code on Demand (Optional)
+
+Meaning:
+Server can send scripts (optional)or extra logic
+Browser runs the script

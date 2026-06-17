@@ -1,0 +1,56 @@
+1. Where does Spring Boot application start?
+
+A Spring Boot application always starts from the main method of the class annotated with:
+@SpringBootApplication (or @SpringBootConfiguration + @EnableAutoConfiguration + @ComponentScan)
+
+“A Spring Boot application starts from the main() method.
+SpringApplication.run() boots Spring — it creates the ApplicationContext,
+does auto-configuration, scans components, creates beans, and starts the embedded Tomcat server.
+After that, Spring manages the whole application lifecycle.”
+
+SpringApplication.run()
+Bootstraps the application:
+Creates an ApplicationContext (IoC container).
+Starts auto-configuration (enabled by @EnableAutoConfiguration).
+Performs component scanning (enabled by @ComponentScan).
+Registers all Spring Beans.
+Starts the embedded server (Tomcat/Jetty/Undertow) if it’s a web app.
+
+[[[[[[[------------Wht is Entity -> Entity package  Maps Java class to DB table-------]]]]]]]
+
+✅ Difference Between Configuration vs Auto-Configuration
+
+1️⃣ Configuration (Manual Configuration)
+
+You do it manually
+You write @Configuration class
+You create beans yourself using @Bean
+You control everything
+
+2️⃣ Auto-Configuration (Spring Boot Feature)
+
+Spring Boot does it automatically
+You don’t write configuration
+It checks your project dependencies and auto-creates required beans .
+
+for an Example:
+       If you add spring-boot-starter-web,
+       Spring Boot automatically configures:
+       ✔ DispatcherServlet
+       ✔ Tomcat
+       ✔ JSON converter
+       ✔ Error handling
+
+
+ ✅ What are Spring Boot Starters?
+
+ Spring Boot Starters are ready-made packages that include all the required dependencies for a feature.
+
+  ⭐ Why do we use starters? (Easy keywords)
+
+  ✔ Avoid adding many individual JARs
+  ✔ No version conflicts
+  ✔ Everything comes with correct version
+  ✔ Saves time
+  ✔ Makes project setup very easy
+

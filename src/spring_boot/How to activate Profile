@@ -1,0 +1,63 @@
+✅ Why do we Activate @Profile
+
+Each environment (DEV, UAT, PROD) requires different logic ,bean, different connections, or different configuration.
+@Profile helps Spring Boot load specific beans only for a selected environment.
+
+🔥 These are three different environments where your application runs.
+
+🔹 1️⃣ DEV Config (Development Config)
+
+What is it?
+👉 Settings used by developers when building the app on their laptop.
+
+Examples:
+Local database
+Debug logging
+Test email service
+Port for development
+
+🔹 2️⃣ UAT Config (User Acceptance Testing Config)
+
+What is it?
+👉 Settings used in the testing environment where testers test the app.
+
+Examples:
+Testing database
+Testing email server
+QA server URL
+Lower logging
+
+🔹 3️⃣ PROD Config (Production Config)
+
+What is it?
+👉 Settings used in the live environment where real users use the app.
+
+Examples:
+Live production database
+Actual email server
+High-performance settings
+High security
+
+                   ┌──────────────────────────┐
+                   │  application.properties  │  → master file
+                   └─────────────┬────────────┘
+                                 │
+     ┌───────────────────────────┼──────────────────────────┐
+     │                           │                          │
+┌──────────────┐        ┌────────────────┐        ┌──────────────────┐
+│ application- │        │ application-   │        │ application-     │
+│   dev.properties       │    uat.properties       │    prod.properties │
+└──────────────┘        └────────────────┘        └──────────────────┘
+  (DEV config)            (UAT config)              (PROD config)
+
+
+✅ Correct & Strong Answer (Use this)
+
+“We used Spring Boot instead of Spring Framework because it simplifies development and reduces configuration.
+
+Spring Boot provides auto-configuration, so we don’t need to write extensive XML or Java config manually
+It comes with an embedded server like Apache Tomcat, so no need for external deployment
+It follows convention over configuration, which speeds up development
+It provides starter dependencies, making dependency management easier
+
+So overall, Spring Boot helps us build and deploy applications faster with less configuration.”

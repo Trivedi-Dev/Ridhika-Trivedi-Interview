@@ -1,0 +1,157 @@
+✅ Dependency Injection (DI)
+
+DI = Spring injects objects.
+IOC = Spring controls everything instead of you.
+
+Dependency Injection  when a class needs other class objects (dependencies), instead of creating manually  those objects,
+It is a design pattern that allows the developer to achieve loose coupling between components by injecting
+dependencies into a class rather than creating them internally.
+
+Loose Coupling: Classes are less dependent on each other because dependencies are managed externally.
+** Inject dependency from outside
+** No need to create object using new
+** Spring provide IoC containers that handle DI
+** DI helps Spring achieve IOC
+
+✅ IOC (Inversion of Control)
+** Give control to Spring
+** Spring controls object creation && manages their lifecycle
+** You don’t control the new keyword
+
+✅ type of  Dependency Injection (DI)
+
+Constructor Injection-> Dependencies are provided through a class constructor.
+ Setter Injection -> Dependencies are provided through setter methods.
+ Field Injection -> Dependencies are injected directly into fields, typically with an annotation like @Autowired in Spring.
+
+ ⭐ Constructor Injection (Most Preferred)
+ Why it is most important?
+
+
+ ** Makes the class immutable (safer)
+ ** Easier for unit testing
+ ** Works best with Spring Boot and @Autowired optional feature
+ ** Detects missing dependencies at compile time, not runtime .
+
+ ⭐ Setter Injection (Used but less)
+ ** Used mainly for optional dependencies
+
+ ⚠️ Field Injection (Least recommended)
+ ** Works, but avoided in real projects
+
+ ⚠️ ApplicationContext -> in Spring Boot is the main container of Spring.
+ It creates all the objects (called Beans), injects dependencies automatically, and manages their lifecycle.
+
+ We use it so classes don’t manually create objects using new.
+ Spring automatically connects classes together (Dependency Injection), making code clean, loosely-coupled, and easy to test.
+
+ ✅ BeanFactory vs ApplicationContext
+
+ BeanFactory                                                        ApplicationContext
+
+** Basic IOC container                                       ** Advanced IOC container
+** Lazy loading → creates bean when getBean() called         ** Eager loading → creates beans at startup (for singleton scope)
+** Supports only 2 scopes → singleton, prototype             ** Supports all scopes
+** No annotation DI (@Autowired not supported)               ** Supports annotation DI (@Autowired)
+** No AOP/Transactions (without extra work)                  **  AOP + Transactions work automatically
+** Lightweight → use when memory is very limited             ** Commonly used in Spring Boot apps
+
+✅ Spring Bean Life-Cycle (Very Simple)
+
+Bean Instantiation
+→ Spring creates the  bean object of your class .
+
+Dependency Injection
+→ Spring  injects dependencies (@Autowired etc).
+
+Initialization /Init Phase (Post Initialization)
+→  bean is ready to use.
+
+Bean in Use
+→ Methods of your bean are called in the application.
+
+Destroy Phase (Pre Destruction)
+→ Bean is removed from container
+
+
+Init Method     ->         (after bean creation)	 @PostConstruct
+Destroy Method  ->       (before bean destruction)	 @PreDestroy
+
+when we are story something in memory then we use object ;
+Instance means the memory copy of the class created at runtime
+
+
+✅ Bean Scopes
+
+🎯 Why do we use Bean Scope?
+Because in an application:
+Some objects should be created only once (like database connection) → we don’t want duplicates.
+Some objects should be new every time (like request data or form input).
+
+So scope helps to decide:
+📌 One object or multiple objects?
+📌 Where and how long should it exist?
+
+1. singleton → one (Instance) for entire application
+Keyword: @Scope("singleton")
+
+2. prototype → new (Instance) every time you have to create
+Keyword: @Scope("prototype")
+
+3. request → one object per HTTP request
+Keyword: @Scope("request")
+
+4. session → one object per user session
+Keyword: @Scope("session")
+
+| Scope                   | Meaning                                        | Keywords           | Usage                  |
+| ----------------------- | ---------------------------------------------- | ------------------ | ---------------------- |
+| **singleton** (default) | Only **one object** for the entire application | ✔ Single Instance  | Config, Services       |
+| **prototype**           | **New object every time** requested            | ✔ Many Instances   | Prototype objects      |
+| **request**             | Object lives **only during one HTTP request**  | ✔ Per Request      | Web apps (controllers) |
+| **session**             | Object lives for **one user session**          | ✔ Per User Session | Login data             |
+
+⭐ What is the Default scope of a bean?
+
+: Default scope of a bean is Singleton that means only one  instance per context
+
+⭐ What happens when Prototype is injected into Singleton?
+
+** Spring creates singleton bean (only once)
+
+** At that moment, Spring creates ONE prototype object and injects it
+
+** After that, no new prototype object will be created for that singleton
+
+** Singleton reuses same prototype
+
+** Prototype loses its “new every time” behavior
+
+⭐ How to properly inject Prototype into Singleton?
+A prototype bean cannot refresh itself inside a singleton because injection happens only once.
+To get a NEW prototype each time, we inject it using ObjectFactory or Provider,
+which gives a fresh instance on every request.
+
+example :-
+-----------------------------------------------
+@Autowired
+ObjectFactory<MyPrototype> factory;
+MyPrototype p = factory.getObject(); // NEW object
+-----------------------------------------------
+@Autowired
+Provider<MyPrototype> provider;
+MyPrototype p = provider.get(); // NEW object
+--------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+

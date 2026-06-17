@@ -1,0 +1,61 @@
+IoC (Inversion of Control) container internal workings in Spring
+
+🔥 Step-by-step internal working
+
+1->Configuration Loading
+Spring reads configuration metadata
+(XML, Java Config, or annotations like @Configuration, @Component)
+
+2->Bean Definition Creation
+It creates BeanDefinition objects (metadata of each bean, not actual objects yet)
+👉 Metadata = “data about data”
+In Spring, it means information about a bean, not the actual bean object.
+
+3->Bean Instantiation
+Spring creates bean objects using constructors or factory methods
+
+4->Dependency Injection
+Dependencies are injected (Constructor / Setter / Field injection)
+
+5->Bean Lifecycle Management
+Init methods → Ready to use → Destroy methods
+
+Initialization /Init Phase (Post Initialization)
+→  bean is ready to use.
+
+Bean in Use
+→ Methods of your bean are called in the application.
+
+Destroy Phase (Pre Destruction)
+→ Bean is removed from container
+
+✅✅✅✅⭐⭐⭐⭐⭐have you implemented pagination in API?
+
+👉“I didn’t implement pagination manually because Spring Data JPA provides built-in support using Pageable.
+ I implemented Pagination using SQL LIMIT and OFFSET,
+ where OFFSET is calculated as page × size to fetch specific chunks of data.”
+
+⭐⭐⭐⭐⭐  Maven lifecycle  ⭐⭐⭐⭐⭐⭐⭐
+
+👉“Maven lifecycle  used to  manage dependency and build your project ,package your app(JAR ,WAR).
+It defines the steps from compiling code to packaging and deploying the application.”
+
+🔄 3 Main Lifecycles in Maven
+ 1-Default (Build) Lifecycle ⭐ (most important)
+validate → check project structure
+compile → compile source code
+test → run unit tests
+package → create JAR/WAR
+verify → check quality
+install → install in local repo
+deploy → push to remote repo
+
+2-Clean Lifecycle
+clean → deletes previous build files (target folder)
+
+3-Site Lifecycle(OutDated)
+site → generates project documentation , that not used i m rely on sonarQube for code quality and Ci/Cd tools like jenkins
+for build nd test repo .
+
+
+

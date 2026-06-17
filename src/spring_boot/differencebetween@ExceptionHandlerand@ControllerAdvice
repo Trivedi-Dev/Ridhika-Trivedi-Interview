@@ -1,0 +1,46 @@
+1️⃣ @ExceptionHandler
+
+Works inside a single controller
+Handles exceptions only for that controller
+Local exception handling
+
+2️⃣ @ControllerAdvice
+
+Works for all controllers (global)
+Used to define common exception handling, model attributes, binders
+Global exception handling
+
+ ✅ what are the benefits of Global exception handling  ?
+
+ * Centralized Handling
+ * Clean Controller
+ * Consistent Error Response
+
+
+✅ What is @Bean Annotation?
+
+@Bean is used inside a @Configuration class to create and manage objects (beans) in the Spring container.
+👉 It tells Spring: “Create this object and manage it as a bean.”
+
+⭐ Why We Use @Bean?
+To manually create a bean (object)
+When you cannot use @Component, @Service, @Repository
+When the class is from a third-party library (you can’t put annotations inside it)
+
+✅ @Bean vs @Component
+
+1️⃣ @Component
+
+Used on a class
+Spring automatically detects it using component scan
+Spring creates the object automatically
+Less code, simple
+
+
+2️⃣ @Bean
+
+Used on a method inside @Configuration class
+You manually create and return the object  as a bean
+Used when class cannot or should not use @Component
+
+

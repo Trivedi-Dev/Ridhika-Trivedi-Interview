@@ -1,0 +1,60 @@
+
+@Autowired ->
+** It is part of Dependency Injection (DI) — instead of creating objects manually using new, Spring will provide the object.
+** When you use @Autowired, Spring Boot injects the matching bean automatically.
+** @Autowired works on fields, constructors, or setter methods.
+
+ ✅ How to Autowire a Class from Another Package (Outside Main Package)
+
+ By default, Spring Boot scans only the package where your main class is present + its sub-packages.
+ So if your class is outside this package, Spring will NOT detect it, and @Autowired will not work.
+
+ 👉 add in your main Spring Boot class @ComponentScan
+
+✅ Difference Between <context:annotation-config> and <context:component-scan>
+
+1️⃣ <context:annotation-config> → only activates annotations
+
+✔ Beans are manually defined in XML
+❌ It does NOT scan packages
+❌ It does NOT create beans automatically
+
+👉 “If any bean is already in the container, apply annotations like @Autowired, @Qualifier, @Resource, etc.”
+
+2️⃣ <context:component-scan> → scans + registers beans + activates annotations
+
+** It scans your package, finds classes with:
+@Component , @Service ,@Repository ,@Controller
+
+** Automatically creates beans for these classes.
+
+** Also activates annotations like:
+@Autowired , @Qualifier
+
+
+✅ What is XML?
+🔴 2. XML Configuration (Spring Core)
+Keywords:
+✔ manual
+✔ write XML file
+✔ define beans yourself
+✔ more code
+✔ old style
+✔ no auto setup
+
+| Thing                 | What it is?               | Purpose                            |
+| --------------------- | ------------------------- | ---------------------------------- |
+| **XML**               | A full configuration file | Create beans, settings, all config |
+| **annotation-config** | A small tag inside XML    | activates annotations like @Autowired, @Qualifier      |
+
+Auto-Configuration = Spring Boot auto creates beans automatically
+XML = Developer writes bean configuration manually
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,65 @@
+🔥 Why do we use Caching in Spring Boot?
+
+“Caching in Spring Boot is used to store frequently accessed data in memory to improve performance, reduce database load
+
+1️⃣ Improves performance 🚀
+
+Database calls, REST calls, file reads are slow compared to memory.
+
+Without cache:
+
+Client → Controller → Service → Database (every time)
+
+
+With cache:
+
+Client → Controller → Service → Cache (fast) → Database (only first time)
+
+2️⃣ Reduces database load 💾
+
+If 1000 users request the same data, without cache:
+
+DB is hit 1000 times
+
+With cache:
+
+DB is hit 1 time
+
+Next 999 requests use cached data
+
+
+1️⃣ @Cacheable
+👉 Used to READ data from cache
+2️⃣ @CachePut
+👉 Used to UPDATE cache
+3️⃣ @CacheEvict
+👉 Used to REMOVE data from cache
+
+✅ Short answer (interview-ready):
+
+It is stored in application memory (JVM heap) or in an external in-memory data store like Redis.
+
+1️⃣ In-memory cache (JVM / Application Memory)
+
+👉 JVM Heap Memory (RAM) of the Spring Boot application.
+
+Examples:
+Caffeine ,EhCache ,Guava Cache
+
+How it works:
+Spring Boot App
+ └── JVM Heap (RAM)
+     └── Cache (Map-like structure)
+
+
+ 2️⃣ Distributed cache (External Memory)
+
+ 👉 Separate server memory (RAM) outside the application.
+
+ Examples:
+ Redis (most common)
+
+How it works:
+ Spring Boot App 1 ─┐
+ Spring Boot App 2 ─┼──> Redis (RAM)
+ Spring Boot App 3 ─┘

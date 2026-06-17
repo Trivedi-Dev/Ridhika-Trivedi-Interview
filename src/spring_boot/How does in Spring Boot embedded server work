@@ -1,0 +1,38 @@
+✅ 🎯 Exact Answer
+
+ 👉 “Spring Boot uses embedded servers like Tomcat, which are auto-configured and packaged within the application.
+When the application starts using SpringApplication.run() ,Spring Boot automatically starts the embedded server
+and the application is deployed and ready to handle requests without external setup.”
+
+🔹 How It Works Internally
+
+1️⃣ You run the app
+
+SpringApplication.run(MyApplication.class, args);
+
+2️⃣ Spring Boot:
+
+Detects web dependency (spring-boot-starter-web)
+
+Auto-configures embedded server (Tomcat by default)
+
+3️⃣ Server starts
+
+Runs on port (default 8080)
+
+4️⃣ DispatcherServlet is initialized
+👉 Handles incoming HTTP requests
+
+✅ 🎯✅ 🎯Spring Boot API is a synchronous API or asynchronous API ?
+
+👉
+“Spring Boot REST APIs are synchronous by default,
+ meaning the client waits until the server processes the request and returns a response.”
+
+ ✅If they ask: Can it be asynchronous?
+
+ 👉
+ “Yes, we can make it asynchronous using @Async
+
+ @Async is used at the service layer for long-running or background tasks like payment processing, sending emails, or file processing.
+ It allows the API to return response immediately without waiting for the task to complete.”

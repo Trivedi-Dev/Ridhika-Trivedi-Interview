@@ -1,0 +1,18 @@
+| Starter Name                         | Purpose (Very Simple)                        |
+| ------------------------------------ | -------------------------------------------- |
+| **spring-boot-starter-web**          | Create REST API / Web apps (includes Tomcat) |
+| **spring-boot-starter-webflux**      | Reactive web apps                            |
+| **spring-boot-starter-data-jpa**     | Work with database using JPA + Hibernate     |
+| **spring-boot-starter-jdbc**         | JDBC database connection                     |
+| **spring-boot-starter-security**     | Add security & authentication                |
+| **spring-boot-starter-test**         | Testing libraries (JUnit, Mockito etc.)      |
+| **spring-boot-starter-thymeleaf**    | Use Thymeleaf template engine                |
+| **spring-boot-starter-validation**   | Add validation (@NotNull, @Email, etc.)      |
+| **spring-boot-starter-mail**         | Send emails                                  |
+| **spring-boot-starter-cache**        | Enable caching                               |
+| **spring-boot-starter-actuator**     | App monitoring (health, metrics)             |
+| **spring-boot-starter-aop**          | Aspect-oriented programming                  |
+| **spring-boot-starter-batch**        | Batch processing                             |
+| **spring-boot-starter-amqp**         | RabbitMQ messaging                           |
+| **spring-boot-starter-data-mongodb** | Connect with MongoDB                         |
+| **spring-boot-starter-data-redis**   | Redis integration                            |

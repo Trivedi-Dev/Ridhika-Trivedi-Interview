@@ -1,0 +1,70 @@
+✅ What is ModelMapper?
+
+ModelMapper is a Java library used to convert one object into another automatically.
+
+✔ Keep your DTO and Entity field names same
+
+Then mapping is automatic.
+
+✔ Use @Bean (Singleton)
+
+Do NOT create new ModelMapper object everywhere.
+
+✅ Advantages
+
+✔ 1. Less Code
+No need to write 20 setters — ModelMapper does it automatically.
+
+✔ 2. Fast Development
+Mapping becomes quick, clean, and easy.
+
+✔ 3. Avoids Human Mistakes
+You won’t forget to copy a field.
+
+✔ 4. Clean Controller & Service Code
+Your code looks short and readable.
+
+✔ 5. Good for API Projects
+Perfect for converting:
+
+Entity → DTO
+DTO → Entity
+Request → Model
+Model → Response
+
+✔ 6. Supports Complex Mappings
+Even nested objects can be mapped.
+
+✅ 1. When NOT to use ModelMapper
+
+ModelMapper is great, but sometimes not the best choice.
+
+❌ 1. Performance-critical applications
+
+ModelMapper uses reflection → a bit slower.
+If you do millions of mappings, better use MapStruct.
+
+❌ 2. Very big objects
+
+Mapping deep/nested objects can become heavy.
+
+❌ 3. When you need full control
+
+If you want custom logic:
+
+
+✅ 2. How to add ModelMapper in Spring Boot
+👉 Step 1: Add dependency
+
+✅ 3. Create ModelMapper Bean
+
+Create this in your Spring Boot config:
+
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public ModelMapper modelMapper() {
+        return new ModelMapper();
+    }
+}

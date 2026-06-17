@@ -1,0 +1,17 @@
+❓ What is First Level Cache?
+
+Answer:
+
+First Level Cache is single Hibernate session. cache provided by Hibernate.Enabled by default
+stored in  In the JVM heap memory, inside the Hibernate Session
+Use To avoid repeated database calls within the same session and improve performance.
+
+
+❓ What is Second Level Cache?
+
+Answer:
+
+Second Level Cache is a SessionFactory-level cache that stores entities across multiple Hibernate sessions.
+“Second-level cache helps reduce database load and improve  performance
+stored in  In JVM memory or external cache providers like EhCache, Redis,
+

@@ -1,0 +1,73 @@
+
+
+✅ “What do you know about Spring Batch framework?”
+
+Spring Batch = A framework to handle large, repetitive, step-by-step data processing tasks automatically and efficiently.
+
+⭐ Spring Batch
+Spring Batch is a framework used to process large data in small steps (batch jobs).
+It helps us read data → process it → write output in an automated and efficient way.
+
+
+✅ What is SOAP?
+SOAP (Simple Object Access Protocol) is a strict protocol that uses XML only for sending data between client and server.
+
+🔑 Keywords:
+
+Protocol
+XML only
+Strict rules
+Heavy
+Slow
+Secure (WS-Security)
+Uses WSDL (contract)
+
+✅What is REST?
+ REST (Representational State Transfer) is a lightweight architectural style used for building APIs.
+ It mainly uses JSON and simple URL-based communication.
+
+🔑 Keywords:
+
+Architecture style
+JSON (mostly)
+Lightweight
+Fast
+Flexible
+Uses URL/URI
+Uses HTTPS for security
+
+⭐ Interview Question 4: When should we use SOAP?
+
+Use SOAP when your application needs high security, strict contracts, and reliable messaging.
+
+🔑 Use Cases:
+
+Banking apps
+Payment systems
+Insurance
+Government apps
+
+🧠 How to Explain in Interview
+"SOAP is a protocol with strict rules and XML-based messaging, suitable for enterprise applications where high security
+ and standardized communication are crucial. REST is an architectural style that's simpler and faster, ideal for
+ lightweight, stateless APIs — especially in microservices and mobile apps.
+
+For example, if I'm building a weather app for mobile, I'd prefer REST due to its lightweight nature and JSON support.
+But if I'm integrating with a payment gateway that requires security standards, I might go for SOAP."
+
+
+⭐ Interview Question 5: When should we use REST?
+
+Use REST when you need fast, simple, scalable APIs.
+
+🔑 Use Cases:
+
+Mobile apps
+Web apps
+Social media APIs
+E-commerce APIs
+
+⭐ Interview Question 6: Can REST use SOAP?
+✅ Simple Answer:
+
+ Yes. REST can internally use SOAP services because REST is not a protocol, it is just a design style.

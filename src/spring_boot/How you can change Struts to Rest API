@@ -1,0 +1,44 @@
+“We migrated from Struts-based MVC to REST APIs by replacing Action classes with
+Spring Boot REST controllers and exposing endpoints using HTTP methods like GET, POST, PUT, and DELETE.”
+
+✅  Hpw can change Struts to REST APIs?
+
+“In our project, earlier we were using Apache Struts, where requests were handled using Action classes
+and configured in struts.xml. The response was mostly JSP-based views.
+
+To convert this into REST APIs:
+
+1.  “We replaced Struts Action classes with @RestController classes in Spring Boot.”
+
+“ we migrated from Struts to REST by replacing Action classes with Spring Boot @RestController,
+ exposing APIs endpoints using HTTP methods like GET, POST, PUT, and DELETE.
+  removing JSP-based views, and We moved request handling to JSON using @RequestBody, centralized exception handling,
+ and kept business logic in the service layer.
+
+✅ Wht is  Struts
+
+ ✅ Simple explanation
+ Apache Struts
+ → Old framework
+ → Uses Action classes + XML (struts.xml)
+ → Returns JSP pages (server-side rendering)
+
+ Spring Boot
+ → Modern framework
+ → Uses annotations like @RestController
+ → Builds REST APIs (JSON-based)
+
+ ✅ How to explain difference (very important)
+
+ “Struts is a legacy MVC framework where we use Action classes and XML configuration to handle requests and return JSP views.
+  In contrast, Spring Boot is a modern framework that uses annotations
+  and is mainly used to build REST APIs or microservices.”
+
+  ✅ Simple interview answer
+
+  “Action classes in Apache Struts are Java classes that handle incoming HTTP requests,
+   process the business logic, and decide which view (like JSP) to return.”
+
+   “In Struts, Action classes act as controllers. They receive the request, process input data,
+   call business logic, and return a forward response to a JSP page.”
+

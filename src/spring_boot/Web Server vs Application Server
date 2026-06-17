@@ -1,0 +1,77 @@
+✅ Web Server vs Application Server
+
+🌐 Web Server
+
+👉 Keyword: Static content
+Serves static files
+(HTML, CSS, JavaScript, Images)
+Handles HTTP requests only
+Does not run business logic
+
+Examples: Apache
+
+🧠 Application Server
+
+Runs server-side code
+(Java, .NET, Python, etc.)
+Executes business logic
+Connects to database
+Generates dynamic response
+
+
+Examples: Tomcat ,JBoss ,WebLogic
+
+✅ CommandLineRunner vs ApplicationRunner
+
+Both are interfaces in Spring Boot used to run some code just after application starts.
+👉 CommandLineRunner → takes arguments as String[]
+👉 ApplicationRunner → takes arguments as ApplicationArguments [startup code + structured arguments]
+
+✅ 1. CommandLineRunner Example
+
+👉 Takes arguments as String array
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
+@Component
+class MyCommandLineRunner implements CommandLineRunner {
+
+    @Override
+    public void run(String... args) {
+        System.out.println("Application started using CommandLineRunner");
+
+        for (String arg : args) {
+            System.out.println(arg);
+        }
+    }
+}
+
+👉 Runs automatically after startup 🚀
+
+✅ 2. ApplicationRunner Example
+
+👉 Takes arguments in a structured way
+
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.stereotype.Component;
+
+@Component
+class MyApplicationRunner implements ApplicationRunner {
+
+    @Override
+    public void run(ApplicationArguments args) {
+        System.out.println("Application started using ApplicationRunner");
+
+        System.out.println("Option Names: " + args.getOptionNames());
+        System.out.println("Args: " + args.getNonOptionArgs());
+    }
+}
+
+
+
+
+
+
+

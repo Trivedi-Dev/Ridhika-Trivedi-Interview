@@ -1,0 +1,73 @@
+✔✔✔✔✔✔✔“RestTemplate ✔✔✔✔✔✔✔✔
+
+ RestTemplate is a synchronous HTTP client in Spring Boot that allows applications to make RESTful API
+ calls easily. It used to  communication between microservices by providing methods to send HTTP requests
+ and handle responses.
+
+      “In our microservice communication, we used RestTemplate. For simple scenarios we used getForObject()
+      since it returns the response body directly.
+      When we needed headers and status code for validation, we used getForEntity().”
+
+      getForObject() → returns only response body
+      getForEntity() → returns full response (ResponseEntity)
+
+      👉 And ResponseEntity contains:
+
+      Body
+      Headers
+      Status code
+
+
+      @Configuration
+      public class AppConfig {
+
+          @Bean
+          public RestTemplate restTemplate() {
+              return new RestTemplate();
+          }
+      }
+A. Using getForObject()
+@Service
+public class PaymentService {
+
+    @Autowired
+    private RestTemplate restTemplate;
+
+    public void processPayment(Integer userId, Double amount) {
+
+        String url = "http://localhost:8081/api/users/{id}";
+
+        UserDTO user = restTemplate.getForObject(url, UserDTO.class, userId);
+
+        System.out.println("User fetched: " + user.getName());
+
+        System.out.println("Processing payment of " + amount + " for " + user.getEmail());
+    }
+}
+
+B. Using getForEntity()
+@Service
+public class PaymentService {
+
+    @Autowired
+    private RestTemplate restTemplate;
+
+    public void processPaymentWithEntity(Integer userId, Double amount) {
+
+        String url = "http://localhost:8081/api/users/{id}";
+
+        ResponseEntity<UserDTO> response =
+                restTemplate.getForEntity(url, UserDTO.class, userId);
+
+        UserDTO user = response.getBody();
+        HttpStatus status = response.getStatusCode();
+        HttpHeaders headers = response.getHeaders();
+
+        System.out.println("Status: " + status);
+        System.out.println("Headers: " + headers);
+        System.out.println("User: " + user.getName());
+        System.out.println("Payment processing for: " + user.getEmail());
+
+    }
+}
+✔ Body + headers + status

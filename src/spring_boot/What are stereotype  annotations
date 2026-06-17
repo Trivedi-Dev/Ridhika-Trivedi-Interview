@@ -1,0 +1,125 @@
+✅ What are Stereotype Annotations in Spring?
+
+🎯  We use  component so that  Spring  can create the object automatically and handle Dependency injection .
+
+@Component, @Controller, @Service and @Repository
+annotations are called stereotype annotations and they are present in org.springframework.stereotype package.
+
+🎯 Why do we use these stereotype annotations?
+✔️ 1. To auto-detect beans
+Spring automatically picks them using component scanning, so you don’t need to define beans manually.
+
+✔️ 2. Clear layer separation
+Makes project structure clean.
+
+✔️ 3. Better debugging & maintenance
+You know what each class does instantly.
+
+✔️ 4. Improves readability and maintainability
+Developers easily understand each class’s purpose.
+
+✅  @Controller
+
+**  handles incoming web requests (HTTP requests) and returns responses (usually web pages or data).
+** Used for web controllers in Spring MVC.
+
+✅  @Service
+Used for service classes (business logic).
+@Service acts like a mediator between @Controller and @Repository.
+Talks to Repository
+Returns result to Controller
+
+✅  @Repository
+Supports JPA/Hibernate ,Works directly with entities .
+Perform DB operations.
+
+| Annotation      | Used For           | Example Input          | Description                                     |
+| --------------- | ------------------ | ---------------------- | ----------------------------------------------- |
+| `@RequestParam` | Query parameters   | `/user?name=Ganesh` like key=value    | Reads values from URL            |               |
+| `@PathVariable` | URL path variables | `/user/10`             | Reads from URL path                             |
+| `@RequestBody`  | JSON/XML body      | `{ "name": "Ganesh" }` | Reads from request body and maps to Java object |
+| `@ResponseBody`   | Converts Java object → JSON (automatically used in `@RestController`)                       |
+-------------------------------------------------------------------------------------------------------------------
+
+@RequestBody
+✔ Converts JSON → Java Object (from client request)
+@ResponseBody
+✔ Converts Java Object → JSON (to client response)
+
+@RequestParam
+✔ Used for query parameters
+✔ Reads value from URL query string( parameters)
+👉 Example: /users?id=10
+
+@PathVariable
+✔ Used for URL path variables
+✔ Reads value from URL path
+👉 Example: /users/10
+
+✅ @RestController
+✔ used for REST API
+✔ combination  of  @Controller + @ResponseBody
+✔ Handles HTTP requests
+✔ Returns JSON/XML
+
+✅ @RequestMapping?
+To set base path URL for  all api's
+To handle multiple types of HTTP methods (GET, POST, etc.)
+To avoid writing full URL again and again
+
+✅ What is a POJO Class? (In Spring)
+POJO = Plain Old Java Object
+KEYWORDS
+✔ Simple Java class
+✔ Only variables + getters + setters
+✔ No Spring annotations
+✔ No business logic
+✔ Used to store data
+📌 Example of POJO
+public class Student {
+    private int id;
+    private String name;
+
+ ✅@Qualifier ->If multiple beans exist → you may need @Qualifier to tell Spring which one to use.
+
+ ✅ @Primary -> we use to give higer preference to bean when their is multiple bean of the same type .
+
+ ✅  @Component -> Spring scan the class and registers as a bean .
+ KEYWORDS:
+ ✔ Marks a class as Spring Bean
+ ✔ Spring will create object of this class
+ ✔ Used on class
+
+ Simple Meaning:
+ @Component = This class is a bean — Spring, please manage it.
+
+ ✅ 2. @ComponentScan
+ KEYWORDS:
+ ✔ Tells Spring WHERE to search for @Component
+**  @ComponentScan = Spring, scanning package and find @Component classes.
+like  ,@Controller, @Service ,@Repository
+
+ ** Automatically creates beans for these classes.
+ ** Also activates annotations like:
+ @Autowired , @Qualifier
+
+
+✅ What is ResponseEntity?
+
+We use ResponseEntity when we want full control over the HTTP response instead of returning just data.
+
+"ResponseEntity in Spring is used to represent the complete HTTP response, including body,
+ status code, and headers. We use it when we want more control over the response,
+like returning different status codes or custom headers along with the data."
+
+✔ ResponseEntity in Spring Boot is used to represent the entire HTTP response, including:
+Body → actual data (e.g., user details)
+Status → result (200, 404, etc.)
+Headers → extra instructions / info about the response
+👉 Here:
+
+"Hello" = body
+200 OK = status
+"Custom-Header" = header (extra info)
+
+

@@ -1,0 +1,38 @@
+🔹 Simple Step-by-Step Flow
+
+1️⃣ Application Starts
+SpringApplication.run(MyApplication.class, args);
+
+2️⃣ Environment Preparation
+
+👉 Spring Boot:
+Reads application.properties / application.yml
+
+3️⃣ Application Context Creation
+👉 Spring creates ApplicationContext (IoC container)
+
+4️⃣ Bean Initialization
+👉 All beans are:
+
+Created
+Dependencies injected (DI)
+Initialized
+
+5️⃣ Application Ready
+
+👉 Application is fully started
+👉 Ready to handle requests
+
+6️⃣ Application Shutdown
+
+👉 On stop:
+
+Beans are destroyed
+Resources released
+
+👉 You can hook into lifecycle using:
+
+@PostConstruct → after bean initialization
+@PreDestroy → before bean destruction
+CommandLineRunner / ApplicationRunner → run code after startup
+

@@ -1,0 +1,76 @@
+✅ What is Spring MVC?
+
+ ** Spring MVC is a web framework .
+ ** Spring used to build web applications, REST APIs, and web pages using the MVC (Model–View–Controller) design pattern.
+
+ ✅ Why We Use Spring MVC?
+
+ ✔ Build web applications easily
+ Handle request → process → return output.
+
+ ✔ Create REST APIs easily
+ Return JSON/XML using @RestController.
+
+ ✔ Follow MVC architecture
+
+ Model → Entity / Business logic
+
+ View → HTML / JSP / JSON
+
+ Controller → Handles request
+
+ ✔ Get built-in features
+ Validation
+ Exception handling
+ Dependency Injection
+ URL mapping
+ Data binding
+
+✅  Explain Spring MVC flow
+
+Request → DispatcherServlet → HandlerMapping → Controller
+→ Model + View Name → ViewResolver → JSP/HTML → Response
+
+1️⃣ DispatcherServlet
+
+Front controller that receives every request and controls the full flow.
+Keyword: Entry Point
+
+2️⃣ HandlerMapping
+
+Finds which Controller should handle the incoming URL.
+Keyword: URL → Controller Map
+
+3️⃣ Controller
+
+Executes business logic and returns Model + View name.
+Keyword: Brain / Logic Handler
+
+4️⃣ Model
+
+Data that you want to show on the screen.
+
+5️⃣ ViewResolver
+
+Converts view name into the actual JSP/HTML page.
+
+JSP (Java Server Pages) is a server-side technology used to build dynamic web pages using Java.
+
+Keyword: View Finder
+
+6️⃣ View (JSP/HTML/Thymeleaf)
+
+Displays the final result to the user.
+Keyword: Output Page
+
+7️⃣ ResponseBody (REST case)
+
+Skips views and writes JSON/XML directly into the HTTP response.
+Keyword: Direct JSON — No View
+
+| Spring           | Spring Boot      |
+| ---------------- | ---------------- |
+| Manual config    | Auto config      |
+| More XML         | No XML           |
+| External server  | Built-in server  |
+| Slow development | Fast development |
