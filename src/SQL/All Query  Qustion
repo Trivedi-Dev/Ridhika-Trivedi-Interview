@@ -1,0 +1,50 @@
+select * use  for select
+
+Display employees working in IT department.
+Display all customers from Mumbai.
+Display all products whose price is greater than 10000.
+Display employees sorted by salary in descending order.
+Count total number of employees.
+Find the highest salary among employees.
+Find employees with department names.
+
+JOINS :
+
+Find duplicate records using SELF JOIN.
+Find second highest salary department-wise.
+Find departments without employees.
+Find employees without managers.
+Join 4 tables and fetch invoice details.
+Difference between LEFT JOIN and EXISTS.
+INNER JOIN vs LEFT JOIN performance.
+Why can JOINs cause duplicate rows?
+How do you optimize JOIN queries?
+What indexes are useful for JOIN columns?
+
+Q1. Display all employee records.
+
+Q2. Display employee names and salaries only.     ( select
+                                                     from
+													 condtion
+													 group by
+													 order by
+
+Q3. Display all female employees.
+
+Q4. Display employees whose salary is greater than 60000.
+
+Q5. Display employees working in IT department.
+
+Q6. Display all customers from Mumbai.
+
+Q7. Display all products whose price is greater than 10000.
+
+Q8. Display employees sorted by salary in descending order.
+
+Q9. Count total number of employees.
+
+Q10. Find the highest salary among employees.
+
+11. print name and max salary of the all employee;
+
+12. print name and heighest earning salary of the  employee table;
