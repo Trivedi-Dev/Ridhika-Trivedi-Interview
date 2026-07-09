@@ -171,11 +171,11 @@ Qurey base .
 Request header .
 API level .
 
-
 . URI Versioning (Most common in REST)
 Example:
 /api/v1/products
 /api/v2/products
+
 
 🔹 If they say “Client gives JWT, then what?”
 

@@ -1,0 +1,39 @@
+"In our Freight Audit and Payment system, we handle high traffic at both the application and database levels.
+
+At the application level, since we follow a microservices architecture,
+we can scale services horizontally by deploying multiple instances.
+We use load balancing to distribute incoming requests
+ across available service instances so that no single instance becomes overloaded.
+
+We use Eureka Server for service discovery, which helps services dynamically locate and communicate with each other.
+
+We also use Ehcache for frequently accessed data.
+Instead of hitting the database for every request,
+commonly used data is served from the cache, reducing database load and improving response time.
+
+For inter-service communication, we use synchronous REST APIs.
+We ensure APIs are optimized and return only the required data.
+
+At the database level, we create indexes on frequently searched columns such as invoice number,
+supplier ID, and payment status.
+We also optimize queries and use pagination while fetching large datasets to avoid loading huge amounts of data into memory.
+
+These approaches help us handle a large number of requests efficiently."
+
+Follow-up Questions You May Get
+
+Q: Why use Load Balancer?
+
+To distribute requests among multiple service instances and prevent a single instance from becoming a bottleneck.
+
+Q: Why use Eureka?
+
+Eureka helps services discover each other dynamically without hardcoding service URLs.
+
+Q: Why use Ehcache?
+
+It stores frequently accessed data in memory, reducing database calls and improving performance.
+
+Q: What is synchronous communication?
+
+In synchronous communication, one service waits for the response from another service before continuing its execution.

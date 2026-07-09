@@ -1,0 +1,47 @@
+Interview Answer
+
+"If we add the Spring Security dependency in the pom.xml file and
+do not provide any custom security configuration, Spring Security secures all endpoints by default.
+
+When we call an API without authentication credentials, Spring Security blocks the request and returns 401 Unauthorized.
+
+In our project, we customized Spring Security and used JWT-based authentication.
+Therefore, for protected APIs, if the JWT token is not provided in the Authorization header,
+the request is rejected with a 401 Unauthorized response."
+
+
+************************ Memory Management in Java *****************
+
+"Java memory management is handled by the JVM. Memory is divided into Heap, Stack, Metaspace, and other areas.
+ Objects are stored in Heap Memory, local variables are stored in Stack Memory,
+ and unused objects are automatically removed by the Garbage Collector.
+  This helps prevent memory leaks and reduces manual memory management."
+
+  Metaspace
+  Stores class information (metadata).
+  Example: When JVM loads your InvoiceService, PaymentService, or Employee class, their structure is stored in Metaspace.
+
+  Easy line: Metaspace stores information about classes loaded into the JVM.
+
+  PC Register (Program Counter Register)
+  Keeps track of which line of code is currently executing for a thread.
+
+  Easy line: PC Register remembers the current instruction being executed by a thread.
+
+  JVM Memory
+  |
+  |-- Heap Memory
+  |     - Objects
+  |     - Instance Variables
+  |
+  |-- Stack Memory
+  |     - Method Calls
+  |     - Local Variables
+  |
+  |-- Metaspace
+  |     - Class Metadata
+  |
+  |-- PC Register
+  |
+  |-- Native Method Stack
+
