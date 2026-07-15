@@ -19,8 +19,8 @@ You can answer:
  The controller method used @Valid to trigger these validations automatically."
 
  @PostMapping("/payment")
- public ResponseEntity<?> processPayment(
-         @Valid @RequestBody PaymentRequest request)
+ public ResponseEntity<?> processPayment (
+ @Valid @RequestBody PaymentRequest request )
 
 
  2. If they ask: "How did the Service layer handle business validations?"

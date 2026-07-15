@@ -1,8 +1,24 @@
 🔥What is Route in Angular ?
 
-👉 “Route in Angular is used to navigate between different components (pages) in a single-page application.”
+👉 "Route is a TypeScript interface that maps a URL path to a component,
+ allowing users to navigate between pages in an Angular Single Page Application."
 
-“In Angular, Route is a TypeScript interface that defines the structure of a route object, like URLs path, component,
+   Route = Defines which URL opens which component
+
+   Suppose you have three components:   HomeComponent ,  AboutComponent ,   ContactComponent
+
+   const routes: Routes = [
+     { path: '', component: HomeComponent },
+     { path: 'about', component: AboutComponent },
+     { path: 'contact', component: ContactComponent }
+   ];
+
+   Now when the user visits:
+
+   localhost:4200/ → HomeComponent is displayed.
+   localhost:4200/about → AboutComponent is displayed.
+   localhost:4200/contact → ContactComponent is displayed.
+
 
 🔥What is pipe ?
 “It takes input data, transforms it, and returns formatted output.”
@@ -15,6 +31,10 @@
 👉 If name = "manu"
 Output → MANU
 
+👉 Q: What is a component?
+👉“A component is an independent unit  that controls a part of the UI.
+ It contain into 3 parts .like HTML (View ), TypeScript (logic), and CSS (styling).”
+
 🔥 12. How did you implement role-based UI?
 “Role-based views means the UI changes based on the logged-in user’s role. For example, I used conditions
  like *ngIf to show admin actions only to admin users while restricting normal users to view-only access.”
@@ -23,3 +43,201 @@ Output → MANU
 
  👉
  “UI calls service → service uses HttpClient → backend API → response comes back → component updates
+
+🔥 🔥Qus ::   How did you call REST APIs?
+
+Answer: 👉👉"I created Angular services and used HttpClient to call Spring Boot REST APIs.
+The service returned an Observable, and the component subscribed to receive the response."
+
+.🔥 🔥Qus ::  What is HttpClient?
+
+Answer: 👉👉"HttpClient is an Angular service used to send HTTP requests like GET, POST, PUT, and DELETE to backend APIs."
+
+🔥 🔥Qus ::  What is interpolation?
+
+Answer: 👉👉"Interpolation is used to display TypeScript variable values in HTML using double curly braces."
+
+🔥 🔥Qus ::What is Dependency Injection in Angular?
+
+Answer: 👉👉"Dependency Injection is a design pattern where Angular automatically provides required objects like
+ services instead of creating them manually."
+
+Example
+
+constructor(private invoiceService:InvoiceService){
+}
+Angular automatically injects InvoiceService.
+
+Benefits :: Loose coupling ,Better code reuse
+
+🔥 🔥Qus :: How did you pass data from the backend to the UI?
+
+Answer: 👉👉(Project-based):
+
+"In our Freight Audit Payment System, the Angular component called the service.
+ The service used HttpClient to call the Spring Boot REST API.
+ The API returned JSON data, and we stored the response in a component variable.
+ We then displayed it in the HTML using interpolation and *ngFor."
+
+Flow
+
+Database
+      │
+Spring Boot REST API
+      │
+HttpClient
+      │
+Angular Service
+      │
+Angular Component
+      │
+HTML (*ngFor / {{ }})
+
+🔥 🔥Qus : Interviewer: Can you explain the complete flow from Angular to Spring Boot?
+
+Answer: 👉🔥
+
+"When the Invoice List page opened, ngOnInit() was called. Inside it, I invoked a method from InvoiceService.
+The service used HttpClient to send a GET request to the Spring Boot REST API.
+ The backend fetched invoice data from the database and returned it as JSON.
+The component subscribed to the Observable, stored the response in a variable, and the HTML
+ displayed the invoices using *ngFor and interpolation ({{ }})."
+
+🔥 🔥Qus :Explain the complete flow when the Invoice page opens.
+
+Answer: 👉🔥
+
+ When the user opens the Invoice page, Angular loads the InvoiceComponent.
+  In ngOnInit(), the component calls InvoiceService.
+  The service uses HttpClient to send a GET request to the Spring Boot REST API.
+  The backend retrieves invoice data from the database and returns it as JSON.
+  The component subscribes to the Observable, stores the response,
+  and the template displays the data using *ngFor and interpolation ({{ }})."
+
+
+
+🔥 🔥Qus :: What is data binding?
+
+ “Data binding is used to connect data between the component (TypeScript) and the template (HTML),
+ allows data to flow between TypeScript and HTML.”
+
+ 👉🔥 Types of Data Binding
+
+ 1. Interpolation ({{ }})
+ Flow: TypeScript → HTML
+ Use: Display data in the template.
+
+ Example:  <h2>{{ invoiceNumber }}</h2>
+
+ 2. Property Binding ([property])
+ Flow: TypeScript → HTML
+ Use: Pass values to HTML element properties.
+
+ Example: <img [src]="imageUrl">
+
+ 3. Event Binding ((event))
+ Flow: HTML → TypeScript
+ Use: Respond to user actions such as clicks or key presses.
+
+ Example:  <button (click)="saveInvoice()">Save</button>
+
+  4. Two-Way Data Binding ([(ngModel)])
+ Flow: TypeScript ↔ HTML
+ Use: "data" (Use to sync data between the component and the template using ngModel)
+ Keep the component data and the UI synchronized.
+
+ Example: <input [(ngModel)]="invoiceNumber">
+
+
+
+ 👉🔥What is  DOM ??
+ DOM stands for Document Object Model, which represents the HTML page as a tree structure.
+ Angular interacts with the DOM using data binding and change detection.
+ Whenever component data changes, Angular automatically updates the DOM.
+
+
+ 👉🔥Types of Directives in Angular (important)
+
+ There are 3 types:
+
+ ✅ 1. Component Directive
+ 👉“A component is a directive with a template (HTML). It controls a part of the UI.”
+
+ ✅ 2. Structural Directive (⭐ very important)
+ 👉 Change the structure of DOM(Document Object Model.)
+
+ Examples:
+ *ngIf →Used for conditional rendering
+ *ngFor →Used to loop through list and display data
+ *ngSwitch → multiple conditions
+
+ ✅ 3. Attribute Directive
+ 👉 Change appearance or behavior
+ Examples:
+ ngClass → add CSS classes
+ ngStyle → apply styles
+
+ 🔥 🔥Qus :: How does Parent-Child Communication happen in Angular?
+
+ There are two common ways:
+
+ 1---> Parent → Child (@Input())
+
+ The parent passes data to the child component.
+
+ Interview Answer  "We use @Input() to pass data from a parent component to a child component."
+
+ 2---> Child → Parent (@Output())
+
+ The child sends data or events back to the parent.
+
+ Interview Answer  "We use @Output() with EventEmitter to send data or events from a child component to its parent."
+
+
+🔥 🔥Qus ::Why do we use RxJS?
+
+ 👉🔥 Answer :: "We use RxJS because Angular's HttpClient returns Observables. RxJS provides operators that help transform data,
+handle errors, combine asynchronous operations, and write cleaner asynchronous code."
+
+
+"RxJS is a library used in Angular for handling asynchronous operations through Observables.
+ Since Angular's HttpClient returns Observables, RxJS helps process API responses.
+ It provides operators like
+ map() to transform data,
+ filter() to filter values,
+ catchError() to handle errors,
+ tap() for logging or side effects, and
+ switchMap() to switch to a new Observable by cancelling the previous one.
+ In my project, I mainly used RxJS while integrating Spring Boot REST APIs and handling API responses."
+
+🔥 🔥Qus What are the RxJS opertors?
+ 👉🔥 Answer ::
+ | Operator                   | Purpose                                                | Example Use                                   |
+ | -------------------------- | ------------------------------------------------------ | --------------------------------------------- |
+ | **map()**                  | Transforms data                                        | Convert API response into the required format |
+ | **filter()**               | Filters values                                         | Show only paid invoices                       |
+ | **tap()**                  | Performs side effects without changing data            | Logging API responses                         |
+ | **catchError()**           | Handles errors                                         | Show an error message if the API fails        |
+ | **switchMap()**            | Cancels the previous request and switches to a new one | Search/autocomplete                           |
+ | **mergeMap()**             | Runs multiple Observables in parallel                  | Multiple API calls simultaneously             |
+ | **concatMap()**            | Executes Observables one after another                 | Sequential API calls                          |
+ ---------------------------------------------------------------------------------------------------------------------------------------            |
+
+
+🔥 🔥Qus  Diff between Observable and promise ?
+ 👉🔥 Answer ::
+ "A Promise --> is a JavaScript object that handles a single asynchronous result.
+ It starts executing immediately after it is created and returns only one value.
+
+ An Observable --> is part of RxJS and can emit multiple values over time.
+  It starts only when we call subscribe(), can be cancelled using unsubscribe(),
+  and supports RxJS operators like map(), filter(), and catchError().
+
+ Angular's HttpClient returns Observables because they are more flexible for handling asynchronous operations."
+
+ Qus -> what are directives ?
+ Qus -> wht is data binding and it's type?
+ Qus -> how does parent child communication happen in angular ?
+ Qus-> Explain Angular Architecture ?
+ Qus-> Angular Tset case writing ?
+ Qus ->What is DOM?

@@ -1,6 +1,11 @@
 🔐 Spring Security
 
 👉 What is Spring Security?
+
+"Spring Security is a framework used to secure Spring applications.
+ It handles authentication to verify user identity, authorization to control access based on roles and permissions,
+and protects applications from common security attacks such as CSRF."
+
 Spring Security is a framework that secures Spring applications by handling authentication, authorization,
 session management, and protection against common security attacks.
 

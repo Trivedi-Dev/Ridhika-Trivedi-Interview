@@ -1,0 +1,64 @@
+Explain Angular Architecture
+
+Angular follows a component-based architecture.
+
+Browser
+    │
+    ▼
+App Module
+    │
+    ▼
+Component
+    │
+    ▼
+Template (HTML) + CSS
+    │
+    ▼
+Service
+    │
+    ▼
+HttpClient
+    │
+    ▼
+Spring Boot REST API
+    │
+    ▼
+Database
+
+Main Building Blocks
+
+1. Module
+Root module (AppModule)
+Organizes the application and bootstraps it.
+
+2. Component
+Controls a part of the UI.
+Contains TypeScript, HTML, and CSS.
+
+3. Template
+HTML view.
+Displays data using data binding.
+
+4. Service
+Contains business logic.
+Makes REST API calls.
+
+5. Dependency Injection
+Injects services into components.
+
+Example:
+
+constructor(private invoiceService: InvoiceService) {}
+6. HttpClient
+Sends HTTP requests (GET, POST, PUT, DELETE) to the backend.
+
+7. Routing
+Navigates between different pages/components.
+
+Project-Based Interview Answer
+
+"In our Freight Audit & Payment System, we followed Angular's component-based architecture.
+ Each page, such as Invoice List or Payment Details, was implemented as a component.
+ Components interacted with services for business logic.
+ Services used HttpClient to call Spring Boot REST APIs. The backend returned JSON data,
+ which the component received as an Observable and displayed in the HTML using data binding."
