@@ -1,0 +1,36 @@
+"My primary responsibility was integrating REST APIs in Angular 14.
+ I also worked with existing Jasmine and Karma unit tests, adding or updating test cases for components and services.
+  I verified component creation, mocked service calls with spyOn(), tested success and error responses,
+  validated forms, and ensured the UI updated correctly based on API responses."
+
+  "My primary responsibility in Angular was developing UI components using TypeScript, HTML, and CSS and integrating
+  REST APIs with the Spring Boot backend.
+  Our project already had unit tests, but I wasn't primarily responsible for writing or
+  maintaining Jasmine and Karma test cases. I have a basic understanding of them."
+
+  If they still ask:
+
+  What is Jasmine?
+
+  "Jasmine is the unit testing framework used to write Angular test cases."
+
+  What is Karma?
+
+  "Karma is the test runner that executes Jasmine test cases in a browser."
+
+  What is spyOn()?
+
+  "spyOn() is used to mock a method during testing and verify whether it was called."
+
+  Why do we use of()?
+
+  "of() creates an Observable from mock data, which is useful because Angular services typically return Observables."
+
+  If they ask:
+
+  "Did you use spyOn() in your project?"
+
+  Answer honestly:
+
+  "No, my main responsibility was API integration and UI development.
+  I know spyOn() is used in Angular unit testing, but I wasn't the primary person writing those tests."

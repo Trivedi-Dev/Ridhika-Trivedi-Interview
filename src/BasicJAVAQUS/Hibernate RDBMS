@@ -1,0 +1,65 @@
+Are you using any RDBMS database currently?
+
+You:
+
+"Yes. We are using Oracle Database as our RDBMS. We use Spring Data JPA and Hibernate to interact with the database."
+
+1. Why Oracle Database?
+
+Answer:
+
+"Oracle is an enterprise-grade relational database. It provides high performance, security, reliability, transaction management, and supports large-scale applications, which made it suitable for our project."
+
+2. Why JPA instead of JDBC?
+
+Answer:
+
+"JPA reduces boilerplate code. Instead of writing SQL for every operation, we work with Java entities, and Hibernate generates the SQL automatically."
+
+3. What is Hibernate?
+
+Answer:
+
+"Hibernate is an ORM framework and the implementation of JPA. It maps Java objects to database tables and performs CRUD operations automatically."
+
+4. Difference between JPA and Hibernate?
+
+Answer:
+
+"JPA is a specification, whereas Hibernate is one of the implementations of that specification."
+
+5. What is ORM?
+
+Answer:
+
+"ORM stands for Object Relational Mapping. It maps Java objects to relational database tables."
+
+6. How do you perform database operations?
+
+Answer:
+
+"We use Spring Data JPA by creating repository interfaces that extend JpaRepository. Hibernate handles the SQL generation behind the scenes."
+
+7. What is JpaRepository?
+
+Answer:
+
+"JpaRepository provides built-in CRUD operations, pagination, sorting, and other database methods without writing SQL."
+
+8. Did you write SQL queries?
+
+Answer:
+
+"Yes. For simple operations, we used JpaRepository methods. For complex queries, we used JPQL or native SQL with the @Query annotation."
+
+9. What is @Transactional?
+
+Answer:
+
+"@Transactional ensures that all database operations within a method are executed as a single transaction. If any operation fails, the entire transaction is rolled back."
+
+10. What happens when you call save()?
+
+Answer:
+
+"save() tells Hibernate to persist or update the entity. Hibernate generates the appropriate SQL (INSERT or UPDATE) and executes it within the current transaction."
