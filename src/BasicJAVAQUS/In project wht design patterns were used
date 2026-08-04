@@ -53,21 +53,17 @@ PaymentRequest request = PaymentRequest.builder()
 
 *********************************************************************************************************************
  ++++++ Singleton pattern -> ensures only one instance of common utilities like
-  We used Singleton so that only one instance is created and reused throughout the application.
- Components like JWT utility and configuration classes were used across the application.
-  This improved performance and consistency.
+  Did you implement the Singleton pattern yourself?"
 
- Why Singleton for JWT or Config class?
+  Answer:
 
- Suppose you have:
-
- JwtUtil → generates & validates tokens
- AppConfig → reads application configuration
-
- 🔹 In Spring Boot (Real Project Way)
- In Spring Boot, all @Service, @Component, and @Configuration beans are Singleton by default.
+  "No. I didn't implement it manually. Spring Boot manages singleton beans automatically.
+  I used Spring's default singleton scope for my service, repository, and configuration classes."
 
 
+ Project example:    "For example, in the PaymentService, whenever a payment request came,
+  Spring reused the same PaymentService object instead of creating a new object for every request.
+   The same happened for AuditService and InvoiceService."
 
 
 

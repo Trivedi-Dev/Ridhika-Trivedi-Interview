@@ -1,0 +1,17 @@
+Yes, it was a client-based Freight Audit and Payment System.
+
+The main work of the project was to process and audit freight invoices before payment.
+
+For example, when a carrier or supplier sends a freight invoice,
+ the system receives the invoice and performs different validations.
+We check details such as the supplier, invoice number, invoice amount, shipment details, and invoice status.
+
+checks the freight charges against business rules, like duplicate invoices, incorrect charges, invalid amounts, etc.
+
+After that, we  performs the freight audit, where we verify
+whether the charges in the invoice are correct
+
+If everything is correct, the invoice is approved and moved for payment processing.
+If there is an issue
+then invoice can be rejected or put on hold for further investigation.
+

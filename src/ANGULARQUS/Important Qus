@@ -1,3 +1,7 @@
+👉  "Angular CLI (Command Line Interface) is a command-line tool
+ used to create, develop, build, run, test, and maintain Angular applications.
+It also helps generate project such as components, services, modules, directives, pipes, and guards using simple commands."
+
 🔥What is Route in Angular ?
 
 👉 "Route is a TypeScript interface that maps a URL path to a component,
@@ -59,8 +63,9 @@ Answer: 👉👉"Interpolation is used to display TypeScript variable values in 
 
 🔥 🔥Qus ::What is Dependency Injection in Angular?
 
-Answer: 👉👉"Dependency Injection is a design pattern where Angular automatically provides required objects like
- services instead of creating them manually."
+Answer: 👉👉""Dependency Injection (DI) in Angular is a design pattern
+where Angular automatically creates and provides the required object (such as a service)
+ to a component or another service, instead of us creating it manually using new."
 
 Example
 
@@ -97,7 +102,7 @@ HTML (*ngFor / {{ }})
 
 Answer: 👉🔥
 
-"When the Invoice List page opened, ngOnInit() was called. Inside it, I invoked a method from InvoiceService.
+"When the Invoice List page opened    , ngOnInit() was called. Inside it, I invoked a method from InvoiceService.
 The service used HttpClient to send a GET request to the Spring Boot REST API.
  The backend fetched invoice data from the database and returned it as JSON.
 The component subscribed to the Observable, stored the response in a variable, and the HTML
@@ -125,7 +130,7 @@ Answer: 👉🔥
 
  1. Interpolation ({{ }})
  Flow: TypeScript → HTML
- Use: Display data in the template.
+ Use: Display data  from the component to the template.
 
  Example:  <h2>{{ invoiceNumber }}</h2>
 
@@ -137,7 +142,7 @@ Answer: 👉🔥
 
  3. Event Binding ((event))
  Flow: HTML → TypeScript
- Use: Respond to user actions such as clicks or key presses.
+ Use: Respond to user events  such as clicks or key presses.
 
  Example:  <button (click)="saveInvoice()">Save</button>
 
@@ -193,6 +198,14 @@ Answer: 👉🔥
 
  Interview Answer  "We use @Output() with EventEmitter to send data or events from a child component to its parent."
 
+  🔥 🔥Qus :: Angular Lifecycle Hooks
+
+ "Angular lifecycle hooks are predefined methods that Angular calls at different stages of a component's life,
+  such as creation, initialization, change detection, and destruction.In my project, I mainly used
+
+  ✅ ngOnInit() → Initialize component, call REST APIs.
+  ✅ ngOnDestroy() → Cleanup resources, unsubscribe from Observables.
+
 
 🔥 🔥Qus ::Why do we use RxJS?
 
@@ -235,9 +248,92 @@ handle errors, combine asynchronous operations, and write cleaner asynchronous c
 
  Angular's HttpClient returns Observables because they are more flexible for handling asynchronous operations."
 
+🔥 🔥Qus    Diff between Template-Driven Forms  and Reactive Forms
+ 👉🔥 Answer ::
+| Template-Driven Forms                               | Reactive Forms                                         |
+| --------------------------------------------------- | ------------------------------------------------------ |
+| Form logic is defined in the **HTML template**.     | Form logic is defined in the **TypeScript component**. |
+| Uses `ngModel` for two-way data binding.            | Uses `FormControl`, `FormGroup`, and `FormBuilder`.    |
+| Suitable for **simple forms**.                      | Suitable for **complex and dynamic forms**.            |
+
+FormControl = One field (Name, Email, Password)
+FormGroup = Complete form (Registration Form)
+
+🔥 🔥Qus    Diff between Promise   and  async/await
+ 👉🔥 Answer ::
+| Promise                                                         | async/await                                                         |
+| --------------------------------------------------------------- | ------------------------------------------------------------------- |
+| A `Promise` represents the result of an asynchronous operation. | `async/await` is syntax for working with Promises in a simpler way. |
+| Uses `.then()`, `.catch()`, and `.finally()`.                   | Uses `await` inside an `async` function.                            |
+
+
+"A Promise represents the result of an asynchronous operation. We use .then() and .catch() to handle its result.
+
+async/await is a cleaner syntax built on top of Promises.
+The await keyword pauses the execution of an async function until the Promise completes,
+making the code easier to read and maintain.
+
+
+🔥 🔥Qus    Diff between  TypeScript vs JavaScript
+ 👉🔥 Answer ::
+
+ | TypeScript                                                         | JavaScript                                        |
+ | ------------------------------------------------------------------ | ------------------------------------------------- |
+ | A superset of JavaScript.                                          | A scripting language for web development.         |
+ | Supports **static typing**.                                        | Uses **dynamic typing**.                          |
+ | TypeScript code is compiled into JavaScript.                       | Runs directly in browsers and Node.js.            |
+
+| Static Typing                         | Dynamic Typing                                            |
+| ------------------------------------- | --------------------------------------------------------- |
+| Type is checked at compile time.      | Type is checked at runtime.                               |
+| Variable has a fixed type.            | Variable type can change.                                 |
+| Catches many errors before execution. | Errors related to types are found while the program runs. |
+
+
+
  Qus -> what are directives ?
  Qus -> wht is data binding and it's type?
  Qus -> how does parent child communication happen in angular ?
  Qus-> Explain Angular Architecture ?
  Qus-> Angular Tset case writing ?
  Qus ->What is DOM?
+
+******** This is a valid interview-level pseudocode for demonstrating Route + Observable + subscribe().***************
+ Component
+
+ ngOnInit()
+ {
+     route.params.subscribe(params)
+     {
+         id = params["id"];
+
+         Service.getData(id)
+                .subscribe(response)
+                {
+                    data = response;
+                }
+     }
+ }
+ Yes. You can explain it in this order during the interview:
+
+ ✅ ngOnInit() – "When the component loads, ngOnInit() is called."
+ ✅ route.params.subscribe() – "I use route.params.subscribe() to read the id from the URL."
+ ✅ Service call – "Then I pass that id to Service.getData(id)."
+ ✅ Observable – "The service uses HttpClient to call the Spring Boot REST API, and HttpClient returns an Observable."
+ ✅ subscribe() – "I use subscribe() to receive the API response."
+ ✅ Store data – "Finally, I store the response in the data variable and display it in the UI."
+
+************ Create Services class  pseudocode
+ @Injectable({
+   providedIn: 'root'
+ })
+ export class InvoiceService {
+
+   constructor(private http: HttpClient) {}
+
+   getInvoices() {
+     return this.http.get('/api/invoices');
+   }
+ }
+
+ "@Injectable tells Angular that this class is a service managed by the Dependency Injection system.

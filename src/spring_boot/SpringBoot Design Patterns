@@ -1,0 +1,19 @@
+1. Singleton Pattern
+
+Only one instance of a bean is created and shared across the application.
+
+Default scope of Spring beans is Singleton.
+2. Factory Pattern
+
+Spring uses BeanFactory and ApplicationContext to create and manage objects (beans).
+
+3. Dependency Injection (DI)
+
+Spring injects required objects into a class instead of the class creating them.
+
+Uses @Autowired or constructor injection.
+4. Proxy Pattern
+
+Spring creates proxy objects to provide features like AOP, transactions, and security.
+
+Example: @Transactional.

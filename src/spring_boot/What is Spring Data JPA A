@@ -1,10 +1,21 @@
-🌱 What is Spring Data JPA? Java Persistence API
 
-➡️ Framework in Spring to work with database
-➡️ Helps you perform CRUD (Create, Read, Update, Delete)
-➡️ You don’t write SQL, Spring creates it
-➡️ You don’t write DAO implementation, Spring creates it
-➡️ You only write interface → Spring gives ready methods
+
+"JPA is a specification, Hibernate is its implementation,
+and together they allow us to perform CRUD operations on the database using Java objects instead of writing SQL manually."
+
+Remember this interview point:
+
+JPA = Specification (API)
+Hibernate = Implementation of JPA
+JDBC = Low-level API where you write SQL manually
+
+🌱 What is Spring Data JPA? Java Persistence API
+✅ Spring Data JPA is a Spring module (not Java Persistence API).
+✅ It simplifies database access using JPA.
+✅ It helps perform CRUD (Create, Read, Update, Delete) operations.
+✅ For most CRUD operations, you don't write SQL; Hibernate generates the SQL.
+✅ You don't write DAO/Repository implementation; Spring Data JPA creates it automatically.
+✅ You only create an interface by extending JpaRepository, and Spring provides the implementation at runtime.
 
 DAO → Data Access Object
 A separate class that handles database operations -insert, update, delete, select
@@ -98,3 +109,25 @@ Sends the request to that controller.
 Gets the response back from the controller.
 
 Returns the final response (view / JSON) to the browser.
+
+
+Bean Lifecycle in Spring
+ApplicationContext starts.
+Spring creates the bean.
+Dependencies are injected (@Autowired, constructor injection, etc.).
+Initialization methods are called (@PostConstruct, afterPropertiesSet(), or initMethod).
+Bean is ready to use in the application.
+ApplicationContext closes.
+Destroy methods are called (@PreDestroy, destroy(), or destroyMethod).
+Bean is removed from memory.
+One-line answer for an interview
+
+"ApplicationContext is the Spring container that creates,
+configures, manages, and destroys beans throughout their lifecycle."
+
+If the interviewer asks, "What happens when the ApplicationContext ends?"
+
+You can answer:
+
+"When the ApplicationContext is closed, Spring invokes the bean's destroy callback
+methods such as @PreDestroy or a configured destroyMethod, releases resources, and destroys singleton beans."

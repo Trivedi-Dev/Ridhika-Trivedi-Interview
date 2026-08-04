@@ -122,4 +122,17 @@ Headers → extra instructions / info about the response
 200 OK = status
 "Custom-Header" = header (extra info)
 
+"@Value is used to inject configuration values from application.properties or
+ application.yml into Spring Boot classes."
+
+ @Profile
+
+@Profile is used to load different beans or configurations for different environments,
+ such as development, testing, and production.
+
+
+"We use Spring Profiles to maintain different configurations for different environments,
+such as Development (Dev), Testing (QA/UAT), and Production (Prod).
+Each profile can have its own database URL, username, password, logging level, and other environment-specific properties.
+This allows us to switch environments without changing the application code."
 

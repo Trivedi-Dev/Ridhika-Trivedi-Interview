@@ -1,0 +1,33 @@
+"In a large Angular application with around 400 components,
+I would not write error handling in every component because it would create duplicate code and be difficult to maintain.
+ Instead, I would implement a global HTTP Interceptor. Since all REST API calls go through HttpClient,
+ the interceptor can catch common exceptions like 401 Unauthorized, 403 Forbidden, 404 Not Found, and 500 Internal Server
+ Error in one place. It can also log the error, show a common error message, redirect to the login page for 401,
+  and allow components to focus only on business logic. This is more optimized, reusable, and easier to maintain."
+
+
+  If they ask, "Why Interceptor?"
+
+  You can say:
+
+  "Because all API requests pass through HttpClient, an HTTP Interceptor lets us handle
+  common exceptions centrally instead of adding subscribe(error => ...) in hundreds of components."
+
+
+  "What is Angular Global Exception Handling? What is an HTTP Interceptor?"
+
+  You can answer like this:
+
+  "An HTTP Interceptor is an Angular feature that intercepts every HTTP request and response made through HttpClient.
+
+  "An HTTP Interceptor is a centralized mechanism in Angular to intercept
+  all HTTP requests and responses for tasks like exception handling, authentication, and logging."
+
+  "I created an AuthInterceptor class that implements HttpInterceptor.
+  Every HTTP request from HttpClient passes through this class
+
+   *****************What is Tree shaking in Angular
+
+   "Tree shaking is an optimization technique in Angular that removes unused code from the final production build.
+   ny classes, functions, or modules that are imported but never used are removed from the final bundle."
+   application load faster and improving performance."

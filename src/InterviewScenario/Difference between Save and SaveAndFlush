@@ -18,4 +18,48 @@ saveAndFlush() = Save now, write to DB immediately
  ** Used for DAO .
  ** Perform  Database Operation and  support DATA JPA & Hibernate .
 
+ INNER = Only matching rows.
+ LEFT = Everything from the left + matches.
+ RIGHT = Everything from the right + matches.
+ FULL(Outer) = Everything from both tables.
+ CROSS = Every combination.
+ SELF = Same table joined with itself.
+
+
+ GROUP BY === >>> is used to group rows that have the same values in a column,
+ usually with aggregate functions like COUNT(), SUM(), AVG(), MAX(), or MIN().
+
+  Example:
+            SELECT department, COUNT(*)
+             FROM employees
+             GROUP BY department;
+
+
+
+  ORDER BY === >>> is used to sort the query result in ascending (ASC) or descending (DESC)
+  order based on one or more columns.
+
+  Example:
+              SELECT *
+              FROM employees
+              ORDER BY age DESC;
+
+  ++++++++ Differnce btweeen Get() & Load()
+
+  Hibernate get() fetches the entity eagerly and hits the DB immediately, returning null if not found.
+  In contrast, load() returns a proxy and delays the DB hit until the entity is accessed — but throws an
+  exception if the record doesn't exist. I use get() when I need the actual data right away and load() when
+  I'm okay with lazy loading or need a proxy for efficiency."
+
+
+
+  ✅ What is Association  or  relationships exist in jpa ?
+  * OneToOne
+  * OneToMany
+  * ManyToOne
+  * ManyToMany
+
+
+
+
 
